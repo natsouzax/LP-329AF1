@@ -1,17 +1,31 @@
-#ifndef FUNCTIONS_TEAM_9_H
-#define FUNCTIONS_TEAM_9_H
+#ifndef FUNC_H
+#define FUNC_H
 
-void OP1(const int original[12]);
-void OP2(const int original[12]);
-void OP3(const int original[12]);
-void OP4(const int original[12]);
-void OP5(const int original[12]);
-void OP6(const int original[12]);
-void OPH(void);
-void OP21(const int original[12], const int novo[12]);
-void OP22(const int original[12]);
-void OP23(const int original[12], const int novo[12]);
-void OP24(void);
-void HelpMenu(void);
+void OP1 (int original[12]);
+
+void OP2 (int original[12]);
+
+void OP3 (int original[12]);
+
+void OP4 (int original[12]);
+
+void OP5 (int original[12]);
+
+void OP6 (int original[12]);
+
+void OPH (void);
+
+void OP21 (int original[12]);
+
+void OP22 (int original[12]);
+
+void OP23 (int original[12]);
+
+void OP24 ();
+
+void HelpMenu (void);
+
+
+
 
 #endif

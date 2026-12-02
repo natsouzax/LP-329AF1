@@ -71,7 +71,7 @@ void HelpMenu (void)
     printf("   - Os vetores esperam exatamente 12 valores inteiros no intervalo [2, 26].\n");
     printf("=====================================================================\n");
 }
-void OP1 (const int original[12])
+void OP1 (int original[12])
 {
     int i;
     int simetrico[12];
@@ -101,7 +101,7 @@ void OP1 (const int original[12])
 
 }
 
-void OP2 (const int original[12])
+void OP2 (int original[12])
 {
     int i;
     int sum = 0;
@@ -112,7 +112,7 @@ void OP2 (const int original[12])
         printf("Soma dos números inseridos: %d\n", sum);
 }
 
-void OP3 (const int original[12])
+void OP3 (int original[12])
 {
     int i;
      //Função 3
@@ -129,10 +129,12 @@ void OP3 (const int original[12])
         printf("\n");
 }
 
-void OP4 (const int original[12])
+void OP4 (int original[12])
 {
+    int k;
+    int i;
     printf("matriz 12 por 12, em que cada linha é composta pelo vetor lido (primeira linha) e por permutações dos seus valores: \n");
-    for (int k = 0; k < 12; k++)
+    for (k = 0, i = 0; i < 12; i++, k++)
     {
         for (int j = 0; j < 12; j++)
         {
@@ -142,18 +144,25 @@ void OP4 (const int original[12])
     }
 }
 
-void OP5 (const int original[12])
+void OP5 (int original[12])
 {
-    int prox = original[0];
-    for (int i = 1; i < 12; i++)
-    {
-        if (abs(original[i] - 25) < abs(prox - 25))
-            prox = original[i];
-    }
-    printf("O valor no vetor mais próximo de 25 é: %i", prox);
+    int i;
+    int prox = 0;
+            for (i = 0; i < 12; i++)
+            {
+                if (original[i] == 25){
+                     prox = original[i];
+                     i = 12;
+                }
+                if (25 - original[i] < 25 - prox)
+                {
+                    prox = original[i];
+                }
+            }
+            printf("O valor no vetor mais próximo de 25 é: %i", prox);
 }
 
-void OP6 (const int original[12])
+void OP6 (int original[12])
 {
      //Função 6
      int i;
@@ -202,22 +211,35 @@ void OPH (void)
     printf("=========================================================\n");
 }
 
-void OP21(const int original[12], const int novo[12])
+void OP21(int original[12])
 {
-    int comb[12];
-    for (int i = 0; i < 6; i++)
-    {
-        comb[i] = original[i];
-        comb[i + 6] = novo[i + 6];
-    }
-
-    printf("Vetor novo combinando a primeira metade do primeiro vetor lido, e a segunda metade do segundo vetor lido: ");
-    for (int i = 0; i < 12; i++)
-        printf("%i, ", comb[i]);
-    printf("\n");
+     //Função 8
+        int i;
+        int Novo[12];
+        printf("Insira 12 números de 2 a 26 incluindo: \n");
+        //Pede números de 2 a 26 ao utilizador e continua a pedir até um valor válido ser inserido
+        for (i = 0; i < 12; i++)
+        {
+            do
+            {
+            scanf("%i", &Novo[i]); 
+            }while(Novo[i] < 2 || Novo[i] > 26);
+        }
+        int comb[12];
+        for (i = 0; i < 6; i++)
+        {
+            comb[i] = original[i];
+            comb[i + 6] = Novo[i + 6];
+        }
+        printf("Vetor novo combinando a primeira metade do primeiro vetor lido, e a segunda metade do segundo vetor lido: ");
+        for (i = 0; i < 12; i++)
+        {
+            printf("%i, ", comb[i]);
+        }
+        printf ("\n");
 }
 
-void OP22(const int original[12])
+void OP22(int original[12])
 {
     //Função 9
     //Para sabermos se algum número num intervalo (por exemplo de 2 a 26) é primo só precisamos de testar com números de 2 a raiz de 26
@@ -261,34 +283,50 @@ void OP22(const int original[12])
 
 }
 
-static int matrizG[12][12];
+int matrizG[12][12];
 
-void OP23(const int original[12], const int novo[12])
+void OP23 (int original[12])
 {
+
+    //Função 10
     int i;
+    int Novo[12];
+    printf("Insira 12 números de 2 a 26 incluindo: \n");
+    //Pede números de 2 a 26 ao utilizador e continua a pedir até um valor válido ser inserido
+    for (i = 0; i < 12; i++)
+    {
+        do
+        {
+        scanf("%i", &Novo[i]); 
+        }while(Novo[i] < 2 || Novo[i] > 26);
+    }
+    int matriz[12][12];
     printf("Matriz 12x12 resultante do produto do vetor inicial com o novo vetor gerado: \n");
     for (i = 0; i < 12; i++)
     {
         for (int j = 0; j < 12; j++)
         {
-            matrizG[i][j] = original[i] * novo[j];
-            printf("%i,  ", matrizG[i][j]);
+            matriz[i][j] = original[i] * Novo[j];
+            matrizG[i][j] = matriz[i][j];
+            printf("%i,  ", matriz[i][j]);
         }
         printf("\n");
     }
 }
 
-void OP24(void)
+void OP24 ()
 {
     int i;
     //Função 4 avançada
     //Transpor a matriz global que provém da função 3 avançada
+    int matrizT[12][12];
     printf("Cálculo e apresentação da matriz transposta referida no ponto anterior: \n");
     for (i = 0; i < 12; i++)
     {
         for (int j = 0; j < 12; j++)
         {
-            printf("%i, ", matrizG[j][i]);
+            matrizT[i][j]= matrizG[j][i];
+            printf("%i, ", matrizT[i][j]);
         }
         printf("\n");
     }
