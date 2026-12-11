@@ -1,0 +1,227 @@
+\documentclass[11pt, a4paper]{report}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\graphicspath{{../../originais/relatorio/}}
+\usepackage{enumitem}
+\setlist[itemize]{label=-, topsep=4pt, itemsep=3pt}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\renewcommand{\appendixname}{Anexo}
+
+\definecolor{ubiBlue}{RGB}{24, 48, 89}
+\definecolor{ubiAccent}{RGB}{45, 95, 155}
+\definecolor{codeBg}{RGB}{247, 249, 252}
+\definecolor{borderGray}{RGB}{210, 218, 228}
+\definecolor{codeGreen}{RGB}{34, 115, 62}
+\definecolor{codeRed}{RGB}{163, 42, 42}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{ubiBlue}}
+  {\chaptername\ \thechapter}{10pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{ubiBlue}}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Laboratórios de Programação -- Proposta 329AF1}
+\fancyhead[R]{\small\color{gray}UBI}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=ubiBlue,
+    urlcolor=ubiAccent,
+    pdftitle={Relatório Técnico de Desenvolvimento - Código 329AF1},
+    pdfauthor={Grupo de Laboratórios de Programação - UBI}
+}
+
+\lstset{
+    language=C,
+    basicstyle=\ttfamily\scriptsize,
+    columns=fixed,
+    basewidth=0.48em,
+    keywordstyle=\color{ubiBlue}\bfseries,
+    commentstyle=\color{codeGreen}\itshape,
+    stringstyle=\color{codeRed},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=6pt,
+    xleftmargin=18pt,
+    xrightmargin=2pt,
+    framexleftmargin=16pt,
+    framexrightmargin=4pt,
+    framextopmargin=3pt,
+    framexbottommargin=3pt,
+    backgroundcolor=\color{codeBg},
+    frame=single,
+    rulecolor=\color{borderGray},
+    breaklines=true,
+    breakatwhitespace=true,
+    postbreak=\mbox{\textcolor{ubiAccent}{$\hookrightarrow$}\space},
+    tabsize=4,
+    showstringspaces=false,
+    keepspaces=true,
+    aboveskip=8pt,
+    belowskip=8pt,
+    extendedchars=true,
+    literate=
+        {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+        {é}{{\'e}}1 {ê}{{\^e}}1
+        {í}{{\'i}}1
+        {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+        {ú}{{\'u}}1
+        {ç}{{\c{c}}}1
+        {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+        {É}{{\'E}}1 {Ê}{{\^E}}1
+        {Í}{{\'I}}1
+        {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+        {Ú}{{\'U}}1
+        {Ç}{{\c{C}}}1
+        {ª}{{\textordfeminine}}1 {º}{{\textordmasculine}}1
+        {→}{{$\rightarrow$}}1
+}
+
+\begin{document}
+
+% ==============================================================================
+% CAPA DO RELATÓRIO
+% ==============================================================================
+\begin{titlepage}
+\noindent\begin{minipage}[c]{0.45\textwidth}
+\raggedright\includegraphics[height=3cm]{logo_ubi_vprincipal.jpg}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\raggedleft\includegraphics[height=2.3cm]{images.png}
+\end{minipage}
+\vspace{0.8cm}
+\centering
+{\Large \textbf{\textcolor{ubiBlue}{UNIVERSIDADE DA BEIRA INTERIOR}}}\\[0.25cm]
+{\large Faculdade de Engenharia}\\[0.15cm]
+{\large Licenciatura em Engenharia Informática}\\[0.15cm]
+{\normalsize \textbf{Laboratórios de Programação}}
+\vspace{1.5cm}
+\noindent\textcolor{ubiBlue}{\rule{\textwidth}{1.5pt}}\\[0.6cm]
+{\large \textcolor{ubiAccent}{\textbf{Proposta de Trabalho de Grupo -- Código: 329AF1}}}\\[0.4cm]
+{\Huge \textbf{\textcolor{ubiBlue}{Manipulação de Vetores e Matrizes em C}}}\\[0.4cm]
+{\Large \textit{Relatório Técnico de Desenvolvimento}}\\[0.4cm]
+\noindent\textcolor{ubiBlue}{\rule{\textwidth}{1.5pt}}
+\vspace{1.6cm}
+{\large \textbf{Elementos do Grupo:}}\\[0.5cm]
+\begin{tabular}{lr}
+\toprule
+\textbf{Nome Completo} & \textbf{Número de Aluno} \\
+\midrule
+Alexandru Gabriel Petcu & 57965 \\
+Arthur Tenente da Silva Mendes & 59229 \\
+Gabriel Lopes da Silva Pereira & 59320 \\
+Matheus Bismarck de Oliveira Prestjord & 59446 \\
+Natan de Souza Oliveira & 57496 \\
+Vlad Boleac & 59440 \\
+\bottomrule
+\end{tabular}
+\vfill
+{\large \textbf{Covilhã, dezembro de 2026}}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\chapter*{Introdução}
+\addcontentsline{toc}{chapter}{Introdução}
+O presente relatório documenta a solução implementada para a proposta \textbf{329AF1} da unidade curricular de Laboratórios de Programação. A aplicação recebe 12 números inteiros entre 2 e 26, armazena-os num vetor e oferece operações sobre esse vetor através de dois menus. Nesta versão final, as funções de cálculo estão separadas do programa principal e a compilação é gerida por um \texttt{makefile}.
+
+\section*{Organização dos ficheiros}
+\addcontentsline{toc}{section}{Organização dos ficheiros}
+O programa entregue utiliza \texttt{main-team-9.c}, \texttt{functions-team-9.c} e \texttt{functions-team-9.h}. O ficheiro principal valida as entradas e gere os menus; o módulo de funções implementa as operações; o cabeçalho declara as interfaces entre ambos. O \texttt{makefile} compila separadamente os dois ficheiros \texttt{.c}, liga-os com a biblioteca matemática (\texttt{-lm}) e disponibiliza os alvos \texttt{run} e \texttt{clean}. O código completo encontra-se no Anexo~\ref{anexo:codigo}.
+
+\chapter{Funcionalidades Mínimas}
+As seis primeiras opções utilizam sempre o vetor inicial, sem alterar os seus valores.
+
+\section{Valores simétricos por ordem crescente}
+A função \texttt{OP1} calcula o simétrico aditivo de cada elemento (\texttt{-original[i]}) num vetor local e ordena esse vetor por \textit{Bubble Sort}. A cada passagem são comparados os elementos adjacentes; uma troca coloca o maior dos dois à direita. O vetor original mantém a ordem de leitura.
+
+\section{Soma dos elementos}
+A função \texttt{OP2} inicia um acumulador a zero e percorre as 12 posições, adicionando cada elemento. O valor final é mostrado na consola.
+
+\section{Cossenos da segunda metade}
+A função \texttt{OP3} calcula \texttt{cos(original[i])} para os índices 6 a 11. A função \texttt{cos} de \texttt{math.h} interpreta os argumentos em radianos. Os seis resultados são guardados num vetor local e mostrados com o respetivo valor de entrada.
+
+\section{Matriz de permutações circulares}
+A função \texttt{OP4} mostra uma matriz com 12 linhas e 12 colunas. Na linha \texttt{k}, a coluna \texttt{j} contém \texttt{original[(j+k)\%12]}. A primeira linha corresponde ao vetor lido; as restantes começam nas posições seguintes e regressam ao início quando chegam à última posição. O programa imprime diretamente as linhas, sem guardar uma segunda matriz.
+
+\section{Elemento mais próximo de 25}
+A função \texttt{OP5} começa com o primeiro elemento como candidato e compara as distâncias absolutas \texttt{abs(original[i]-25)}. Só substitui o candidato quando encontra uma distância menor. Assim, num empate, mantém o valor que apareceu primeiro. Por exemplo, para 24 e 26, ambos à distância de 1, depende da ordem em que foram inseridos.
+
+\section{Elementos divisíveis por três}
+A função \texttt{OP6} testa \texttt{original[i]\%3 == 0} para cada posição. Mostra todos os elementos que satisfazem o teste e indica \texttt{Nenhum!} se não encontrar qualquer múltiplo de três.
+
+\chapter{Versão mais Elaborada}
+O menu avançado é aberto pela opção 10 do menu básico. A opção 0 do menu avançado regressa ao menu básico.
+
+\section{Combinação de dois vetores}
+A opção 1 lê um segundo vetor de 12 inteiros, sujeito à mesma validação do vetor inicial. A função \texttt{OP21} constrói \texttt{comb} copiando \texttt{original[0..5]} para a primeira metade e \texttt{novo[6..11]} para a segunda. Os 12 elementos combinados são mostrados sem alterar os vetores recebidos.
+
+\section{Números primos}
+A opção 2 utiliza \texttt{OP22} para encontrar os números primos do vetor inicial. Como os valores estão entre 2 e 26, o algoritmo testa divisores de 2 a 5. Um número maior do que 5 é primo quando não é divisível por nenhum deles; os valores 2, 3 e 5 são tratados como casos em que o divisor coincide com o próprio número. A função apresenta cada ocorrência existente no vetor.
+
+\section{Produto e transposta}
+A opção 3 lê um novo vetor e chama \texttt{OP23}. Cada célula da matriz é calculada por \texttt{matrizG[i][j] = original[i] * novo[j]}, formando uma matriz $12\times12$ guardada no módulo das funções. A opção 4 chama \texttt{OP24}, que apresenta \texttt{matrizG[j][i]} na posição \texttt{[i][j]}. O menu só permite a transposição depois de executar a opção 3, evitando apresentar uma matriz sem produto calculado.
+
+\section{Ajuda}
+No menu básico, a opção 7 chama \texttt{OPH} e mostra um resumo das funções. A execução com \texttt{-{}-help} chama \texttt{HelpMenu}, mostra a ajuda detalhada e termina sem pedir o vetor inicial. Outros argumentos provocam uma mensagem de utilização e um código de saída de erro.
+
+\chapter{Programa Principal e Compilação}
+\section{Leitura e validação}
+A função interna \texttt{lerInteiro} lê um token de cada vez com \texttt{getchar}, aceitando espaços ou mudanças de linha como separadores. \texttt{strtol} interpreta o token; o programa verifica se representa apenas um inteiro e se está dentro dos limites pedidos. Quando encontra um token inválido, informa o utilizador e continua a leitura. A função \texttt{lerVetor} repete esta operação até preencher as 12 posições, ou termina quando a entrada chega ao fim (\texttt{EOF}).
+
+\section{Navegação entre menus}
+A função \texttt{main} guarda em \texttt{avancado} o menu ativo e em \texttt{temProduto} a informação de que já existe uma matriz calculada. As opções 1 e 3 do menu avançado voltam a pedir 12 números e passam o novo vetor às funções correspondentes. Depois de uma operação, o programa pede 0 para regressar ao menu. A entrada de outra opção é rejeitada com uma indicação do intervalo válido.
+
+\section{Compilar e executar}
+Na pasta \texttt{code}, os comandos são \texttt{make CC=gcc}, \texttt{make run} e \texttt{make clean}. Em Windows, o alvo é \texttt{trabalho.exe}; noutros sistemas, \texttt{trabalho}. O compilador utiliza C17 e as opções \texttt{-Wall -Wextra -Wpedantic}; a ligação inclui \texttt{-lm} para \texttt{cos}. Para abrir apenas a ajuda, pode usar-se \texttt{./trabalho --help} (ou \texttt{.\\trabalho.exe --help} em PowerShell).
+
+\chapter*{Conclusão}
+\addcontentsline{toc}{chapter}{Conclusão}
+A versão final reúne as seis operações básicas, quatro operações avançadas, os dois modos de ajuda e a validação dos vetores. A separação entre o menu e as funções permite localizar cada operação no código. A documentação HTML é gerada a partir dos comentários do código por Doxygen, com a configuração em \texttt{docs/Doxyfile}.
+
+\appendix
+\chapter{Código-Fonte da Versão Final}
+\label{anexo:codigo}
+As listagens seguintes correspondem aos ficheiros da versão entregue. Foram incluídas diretamente a partir da pasta \texttt{code} para que o anexo acompanhe os ficheiros efetivamente compilados.
+\section{Cabeçalho \texttt{functions-team-9.h}}
+\lstinputlisting{../code/functions-team-9.h}
+\section{Funções \texttt{functions-team-9.c}}
+\lstinputlisting{../code/functions-team-9.c}
+\section{Programa principal \texttt{main-team-9.c}}
+\lstinputlisting{../code/main-team-9.c}
+\section{\texttt{makefile}}
+\lstinputlisting{../code/makefile}
+
+\end{document}
