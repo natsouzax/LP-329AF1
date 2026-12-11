@@ -2,7 +2,7 @@
 PROJECT_NAME           = "LP 329AF1 - Grupo 9"
 PROJECT_BRIEF          = "Operações com vetores e matrizes em C"
 OUTPUT_DIRECTORY       = html
-INPUT                  = ../code/main-team-9.c ../code/functions-team-9.c ../code/functions-team-9.h
+INPUT                  = README.md ../code/main-team-9.c ../code/functions-team-9.c ../code/functions-team-9.h
 FILE_PATTERNS          = *.c *.h
 RECURSIVE              = NO
 EXTRACT_ALL            = YES
