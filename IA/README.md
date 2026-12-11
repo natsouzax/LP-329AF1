@@ -11,7 +11,7 @@ Esta pasta reúne a versão de código de `new/code` do repositório, com coment
 ## Gerar
 
 Na pasta `code`: `make CC=gcc`, `make run`, `make clean`.
-Na pasta `docs`: `doxygen Doxyfile`, depois abrir `html/html/index.html`.
+Na pasta `docs`: `doxygen Doxyfile`, depois abrir `html/index.html`.
 Na pasta `relatorio`: `pdflatex oficial.tex` duas vezes para atualizar o índice.
 
-A documentação HTML e o PDF só devem ser considerados prontos após esses comandos serem executados e verificados.
+A documentação HTML incluída em `docs/html/` foi gerada com Doxygen 1.18.0. O PDF do relatório ainda precisa de ser compilado e verificado.
