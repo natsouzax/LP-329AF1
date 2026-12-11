@@ -1,47 +1,43 @@
-# Laboratórios de Programação · Grupo 9 · 329AF1
+# Laboratórios de Programação · Grupo 9 · Proposta 329AF1
 
-O programa lê 12 inteiros entre 2 e 26 e apresenta um menu de cálculos sobre o vetor. O menu básico inclui soma, cossenos, ordenação dos simétricos, permutações e filtros. O avançado acrescenta combinação de vetores, primalidade, produto externo e transposição.
+Programa em C que lê 12 inteiros entre 2 e 26 e oferece seis operações básicas, quatro operações avançadas e ajuda no menu ou com `--help`.
 
-## Onde está cada ficheiro
+## Versão principal
 
-| Pasta | Conteúdo |
+Os ficheiros da **raiz** são a versão escolhida para compilar e apresentar:
+
+| Ficheiro | Função |
 | --- | --- |
-| [originais/c](originais/c) | Cópia de referência do código anterior à revisão. A versão de trabalho está na raiz do repositório. |
-| [originais/prototipo](originais/prototipo) | Código anterior e o `makefile` original. Está separado da versão com os menus completos. |
-| [originais/enunciado](originais/enunciado) | PDF da proposta do grupo. |
-| [originais/html](originais/html/index.html) | HTML fornecido pelo grupo, para abrir diretamente no navegador. |
-| [originais/relatorio](originais/relatorio/oficial.pdf) | PDF do relatório e [fonte LaTeX original](originais/relatorio/oficial.tex). As duas imagens necessárias à capa foram recuperadas do PDF e guardadas com os nomes que o fonte espera. |
-| [estudo](estudo) | Guia de entrega, comentários de leitura do C e slides editáveis de ensaio. |
+| [`main-team-9.c`](main-team-9.c) | Leitura validada dos vetores, ajuda e navegação entre menus. |
+| [`functions-team-9.c`](functions-team-9.c) | Operações sobre vetores e matrizes. |
+| [`functions-team-9.h`](functions-team-9.h) | Declarações e comentários das funções. |
+| [`makefile`](makefile) | Compilação, execução e limpeza. |
+| [`Doxyfile`](Doxyfile) | Geração da documentação HTML a partir dos três ficheiros de código. |
 
-Os sete ficheiros de código e compilação são cópias byte a byte da [revisão e23a958 no GitHub](https://github.com/DuperKnight/LP-329AF1-TP1/tree/e23a9586ef9547313e6fa44116be7b6a50739967). Os dois PDFs e o HTML são cópias dos ficheiros descarregados. Os comentários adicionais estão em [Código explicado](estudo/Codigo_explicado.md).
-
-## Compilar e executar
-
-A versão de trabalho está em [main-team-9.c](main-team-9.c), [functions-team-9.c](functions-team-9.c) e [functions-team-9.h](functions-team-9.h). Na raiz do projeto, com GNU Make e um compilador C:
+Na pasta do repositório, com GCC e GNU Make:
 
 ```sh
-make
+make CC=gcc
 make run
+make clean
 ```
 
-Em Linux, executa `./trabalho --help` para consultar as opções. Em Windows, o executável chama-se `trabalho.exe`. No PowerShell com GCC, também podes compilar e executar diretamente:
+Em PowerShell, também podes executar `./trabalho.exe` depois da compilação. Para consultar a ajuda sem introduzir números, usa `./trabalho.exe --help`.
 
-```powershell
-gcc -std=c17 -Wall -Wextra -Wpedantic main-team-9.c functions-team-9.c -lm -o trabalho.exe
-.\trabalho.exe --help
-.\trabalho.exe
-```
+## Outras pastas
 
-O alvo `make clean` elimina os objetos e o executável. Para conferir as correções, usa um vetor que contenha 25 e 26. A opção 4 deve mostrar 12 linhas e a opção 5 deve devolver 25. Em caso de empate na distância a 25, o programa conserva o primeiro valor encontrado. Os números podem ser separados por espaços ou mudanças de linha.
+| Pasta | Conteúdo e estado |
+| --- | --- |
+| [`IA/`](IA/) | Cópia de revisão do código, configuração Doxygen e fonte LaTeX atualizado. Serve para comparar e trabalhar no relatório; **ainda não contém HTML ou PDF gerados e verificados**. |
+| [`new/code/`](new/code/) | Versão funcional anterior à adição dos comentários de documentação. Mantida para comparação. |
+| [`originais/`](originais/) | Materiais recebidos do grupo, incluindo enunciado, protótipo, código, HTML e relatório originais. São referência histórica, não a versão final do programa. |
+| [`estudo/`](estudo/) | Guias e slides de ensaio. Os guias descrevem uma auditoria datada de 1 de dezembro; algumas falhas ali apontadas já foram corrigidas na raiz. |
+| [`docs/html/`](docs/html/) | HTML gerado para uma versão anterior do código. **Ainda não representa a versão principal da raiz.** |
 
-## Entrega
+## Gerar os elementos finais
 
-O grupo precisa de enviar **um ZIP** no Moodle com o programa C nos nomes oficiais, um `makefile` que compile esse programa, o HTML de documentação gerado a partir dos comentários e o relatório em PDF. Prazo de referência **13/12/2026 às 23h55**, conforme a calendarização da UC. A tarefa mostra 23h59. A apresentação e a defesa, até 10 minutos cada, decorrem na semana de 14/12. [Instruções do docente](https://di.ubi.pt/~tsimoes/resources/14361/tw/) · [Submissão no Moodle](https://moodle.ubi.pt/mod/assign/view.php?id=440242)
+Para atualizar a documentação, instala Doxygen, executa `doxygen Doxyfile` **na raiz** e abre `docs/html/index.html`. Confirma que as assinaturas das funções e os nomes dos ficheiros correspondem ao código da raiz.
 
-Os materiais em [estudo](estudo) registam a análise da versão original. A documentação HTML gerada e o PDF atualizado serão preparados a partir desta versão do código.
+Para compilar o relatório revisto, executa `pdflatex oficial.tex` duas vezes em `IA/relatorio/`. O fonte usa as listagens de `IA/code/`, que correspondem à mesma versão do código da raiz. Confirma o PDF antes de o incluir na entrega.
 
-## Recompilar o relatório
-
-Abre `oficial.tex` numa distribuição LaTeX que tenha os pacotes declarados no preâmbulo ou importa o fonte e as duas imagens para o Overleaf. Com pdfLaTeX, executa `pdflatex oficial.tex` duas vezes na pasta do relatório para atualizar o índice e as referências. O PDF incluído é a versão fornecida pelo grupo. A recompilação local ficou por verificar porque os pacotes LaTeX necessários não estavam disponíveis.
-
-
+O trabalho deve ser submetido no [Moodle](https://moodle.ubi.pt/course/view.php?id=28474) num ZIP com o programa, `makefile`, documentação HTML gerada e relatório PDF, até **13/12/2026 às 23h55** segundo a calendarização da UC. A apresentação e defesa estão previstas para a semana de 14/12. **O repositório não substitui a submissão no Moodle.**

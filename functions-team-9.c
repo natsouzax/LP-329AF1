@@ -1,14 +1,10 @@
-/**
- * @file functions-team-9.c
- * @brief Funções auxiliares do projeto.
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include "functions-team-9.h"
 
-/*void HelpMenu (void)
+
+void HelpMenu (void)
 {
     printf("\n=====================================================================\n");
     printf("                      MENU DE AJUDA - \"trabalho\"                     \n");
@@ -74,14 +70,8 @@
     printf("     matemática (\"-lm\") caso uses funções de <math.h> como \"cos\".\n");
     printf("   - Os vetores esperam exatamente 12 valores inteiros no intervalo [2, 26].\n");
     printf("=====================================================================\n");
-}*/
-
-/**
- * @brief modifica o vetor original em seu simetrico ordenado por ordem crescente.
- * 
- * @param original vetor original.
- */
-void ordenarEspelhar (int original[12])
+}
+void OP1 (const int original[12])
 {
     int i;
     int simetrico[12];
@@ -89,7 +79,7 @@ void ordenarEspelhar (int original[12])
     {
         simetrico[i] = -1 * original[i];
     }
-    // Ordenar o vetor simétrico por ordem crescente
+    // Em cada passagem, o maior valor restante fica no fim.
     for (i = 0; i < 12 - 1; i++)
     {
         for (int j = 0; j < 12 - i - 1; j++)
@@ -111,12 +101,7 @@ void ordenarEspelhar (int original[12])
 
 }
 
-/**
- * @brief escreve no terminal a soma de todos os elementos do vetor original.
- * 
- * @param original vetor original.
- */
-void somarElementos (int original[12])
+void OP2 (const int original[12])
 {
     int i;
     int sum = 0;
@@ -127,15 +112,10 @@ void somarElementos (int original[12])
         printf("Soma dos números inseridos: %d\n", sum);
 }
 
-/**
- * @brief escreve no terminal o valor dos cossenos de cada elemento da segunda metade do vetor original.
- * 
- * @param original vetor original.
- */
-void cosSegundaMetade (int original[12])
+void OP3 (const int original[12])
 {
     int i;
-     //Função 3
+     // Os índices 6 a 11 correspondem à segunda metade.
     float coseno[6];
         for (i = 6; i < 12; i++) 
         {
@@ -149,17 +129,10 @@ void cosSegundaMetade (int original[12])
         printf("\n");
 }
 
-/**
- * @brief escreve no terminal a matriz 12 por 12 composta pelo vetor original e por permutações dos seus elementos.
- * 
- * @param original vetor original.
- */
-void matrizPermutada12 (int original[12])
+void OP4 (const int original[12])
 {
-    int k;
-    int i;
     printf("matriz 12 por 12, em que cada linha é composta pelo vetor lido (primeira linha) e por permutações dos seus valores: \n");
-    for (k = 0, i = 0; i < 12; i++, k++)
+    for (int k = 0; k < 12; k++)
     {
         for (int j = 0; j < 12; j++)
         {
@@ -169,33 +142,20 @@ void matrizPermutada12 (int original[12])
     }
 }
 
-/**
- * @brief escreve no terminal o elemento presente no vetor mais próximo de 25.
- * 
- * @param original vetor original.
- */
-void elementoMaisProximo25 (int original[12])
+void OP5 (const int original[12])
 {
-    int i;
-    int prox = 0;
-            for (i = 0; i < 12; i++)
-            {
-                if (25 - original[i] < 25 - prox)
-                {
-                    prox = original[i];
-                }
-            }
-            printf("O valor no vetor mais próximo de 25 é: %i", prox);
+    int prox = original[0];
+    for (int i = 1; i < 12; i++)
+    {
+        if (abs(original[i] - 25) < abs(prox - 25))
+            prox = original[i];
+    }
+    printf("O valor no vetor mais próximo de 25 é: %i", prox);
 }
 
-/**
- * @brief escreve no terminal todos os valores divisíveis por 3 presentes no vetor original.
- * 
- * @param original vetor original.
- */
-void elementosDivisiveis3 (int original[12])
+void OP6 (const int original[12])
 {
-     //Função 6
+     // Guarda se apareceu pelo menos um múltiplo de três.
      int i;
     printf("Os valores divisíveis por 3 no vetor são: ");
     int algum = 0;
@@ -213,14 +173,9 @@ void elementosDivisiveis3 (int original[12])
         }
 }
 
-/**
- * @brief função que exibe o menu de ajuda.
- * 
- */
-void exibirMenuAjuda (void)
+void OPH (void)
 {
-    //Função 7
-    //Menu de ajuda
+    // Ajuda curta disponível a partir do menu básico.
     printf("\n==================== MENU DE AJUDA ====================\n");
     printf("Utilizacao na linha de comandos:\n");
     printf("  ./trabalho --help       Mostra esta ajuda e termina.\n");
@@ -246,48 +201,24 @@ void exibirMenuAjuda (void)
     printf("=========================================================\n");
 }
 
-/**
- * @brief lê um novo vetor e modifica o vetor original, substituindo a sua segunda metade com a segunda metade do novo vetor.
- * 
- * @param original vetor original.
- */
-void novaSegundaMetade(int original[12])
+void OP21(const int original[12], const int novo[12])
 {
-     //Função 8
-        int i;
-        int Novo[12];
-        printf("Insira 12 números de 2 a 26 incluindo: \n");
-        //Pede números de 2 a 26 ao utilizador e continua a pedir até um valor válido ser inserido
-        for (i = 0; i < 12; i++)
-        {
-            do
-            {
-            scanf("%i", &Novo[i]); 
-            }while(Novo[i] < 2 || Novo[i] > 26);
-        }
-        int comb[12];
-        for (i = 0; i < 6; i++)
-        {
-            comb[i] = original[i];
-            comb[i + 6] = Novo[i + 6];
-        }
-        printf("Vetor novo combinando a primeira metade do primeiro vetor lido, e a segunda metade do segundo vetor lido: ");
-        for (i = 0; i < 12; i++)
-        {
-            printf("%i, ", comb[i]);
-        }
-        printf ("\n");
+    int comb[12];
+    for (int i = 0; i < 6; i++)
+    {
+        comb[i] = original[i];
+        comb[i + 6] = novo[i + 6];
+    }
+
+    printf("Vetor novo combinando a primeira metade do primeiro vetor lido, e a segunda metade do segundo vetor lido: ");
+    for (int i = 0; i < 12; i++)
+        printf("%i, ", comb[i]);
+    printf("\n");
 }
 
-/**
- * @brief escreve no terminal todos os números primos presentes no vetor original.
- * 
- * @param original vetor original.
- */
-void elementosPrimos(int original[12])
+void OP22(const int original[12])
 {
-    //Função 9
-    //Para sabermos se algum número num intervalo (por exemplo de 2 a 26) é primo só precisamos de testar com números de 2 a raiz de 26
+    // Neste intervalo basta testar os divisores de 2 a 5 (raiz de 26).
     int i;
     int primo = 0;
     int igual = 0;
@@ -328,59 +259,34 @@ void elementosPrimos(int original[12])
 
 }
 
-int matrizG[12][12];
+// Produto da opção avançada 3, conservado para a transposição.
+static int matrizG[12][12];
 
-/**
- * @brief lê um novo vetor e escreve no terminal uma matriz 12x12 resultante do produto do vetor original com o novo vetor.
- * 
- * @param original vetor original.
- */
-void matrizProduto12 (int original[12])
+void OP23(const int original[12], const int novo[12])
 {
-
-    //Função 10
     int i;
-    int Novo[12];
-    printf("Insira 12 números de 2 a 26 incluindo: \n");
-    //Pede números de 2 a 26 ao utilizador e continua a pedir até um valor válido ser inserido
-    for (i = 0; i < 12; i++)
-    {
-        do
-        {
-        scanf("%i", &Novo[i]); 
-        }while(Novo[i] < 2 || Novo[i] > 26);
-    }
-    int matriz[12][12];
     printf("Matriz 12x12 resultante do produto do vetor inicial com o novo vetor gerado: \n");
     for (i = 0; i < 12; i++)
     {
         for (int j = 0; j < 12; j++)
         {
-            matriz[i][j] = original[i] * Novo[j];
-            matrizG[i][j] = matriz[i][j];
-            printf("%i,  ", matriz[i][j]);
+            matrizG[i][j] = original[i] * novo[j];
+            printf("%i,  ", matrizG[i][j]);
         }
         printf("\n");
     }
 }
 
-/**
- * @brief escreve no terminal a matriz, fornecida pela função OP23, transposta.
- * 
- */
-void matrizTransposta ()
+void OP24(void)
 {
     int i;
-    //Função 4 avançada
-    //Transpor a matriz global que provém da função 3 avançada
-    int matrizT[12][12];
+    // Trocar linha e coluna na leitura produz a transposta de matrizG.
     printf("Cálculo e apresentação da matriz transposta referida no ponto anterior: \n");
     for (i = 0; i < 12; i++)
     {
         for (int j = 0; j < 12; j++)
         {
-            matrizT[i][j]= matrizG[j][i];
-            printf("%i, ", matrizT[i][j]);
+            printf("%i, ", matrizG[j][i]);
         }
         printf("\n");
     }
