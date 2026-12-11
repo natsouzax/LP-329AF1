@@ -1,0 +1,352 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LP 329AF1 - Grupo 9: Código-Fonte de C:/Users/natan/Documents/Codex/2026-12-01/new-chat/IA/code/main-team-9.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">LP 329AF1 - Grupo 9
+   </div>
+   <div id="projectbrief">Operações com vetores e matrizes em C</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Localizar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('main-team-9_8c_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrada</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">main-team-9.c</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="main-team-9_8c.html">Ir para a documentação deste ficheiro.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;ctype.h&gt;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;stdio.h&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="functions-team-9_8h.html">functions-team-9.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="main-team-9_8c.html#ab682128e47a6386a0abcb2a843d4eb8a">   17</a></span><span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_function" href="main-team-9_8c.html#ab682128e47a6386a0abcb2a843d4eb8a">lerInteiro</a>(<span class="keywordtype">int</span> minimo, <span class="keywordtype">int</span> maximo)</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">for</span> (;;)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordtype">int</span> c;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keywordflow">do</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>            c = getchar();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        } <span class="keywordflow">while</span> (c != EOF &amp;&amp; isspace(c));</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordflow">if</span> (c == EOF)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>            <span class="keywordflow">return</span> EOF;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keywordtype">char</span> token[64];</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordtype">size_t</span> tamanho = 0;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordtype">bool</span> completo = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">do</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            <span class="keywordflow">if</span> (tamanho &lt; <span class="keyword">sizeof</span> token - 1 &amp;&amp; c != <span class="charliteral">&#39;\0&#39;</span>)</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                token[tamanho++] = (char)c;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                completo = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            c = getchar();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        } <span class="keywordflow">while</span> (c != EOF &amp;&amp; !isspace(c));</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        token[tamanho] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordtype">char</span> *fim;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordtype">long</span> valor = strtol(token, &amp;fim, 10);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">if</span> (completo &amp;&amp; fim != token &amp;&amp; *fim == <span class="charliteral">&#39;\0&#39;</span> &amp;&amp;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            valor &gt;= minimo &amp;&amp; valor &lt;= maximo)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            <span class="keywordflow">return</span> (<span class="keywordtype">int</span>)valor;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        printf(<span class="stringliteral">&quot;Entrada inválida. Introduz um inteiro entre %d e %d: &quot;</span>, minimo, maximo);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="main-team-9_8c.html#a9537ab9942c37a757ed01b91316737dc">   57</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="main-team-9_8c.html#a9537ab9942c37a757ed01b91316737dc">lerVetor</a>(<span class="keywordtype">int</span> vetor[12])</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    printf(<span class="stringliteral">&quot;Insira 12 números de 2 a 26 incluindo: &quot;</span>);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 12; i++)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordtype">int</span> valor = <a class="code hl_function" href="main-team-9_8c.html#ab682128e47a6386a0abcb2a843d4eb8a">lerInteiro</a>(2, 26);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">if</span> (valor == EOF)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        vetor[i] = valor;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>}</div>
+</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="}">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="main-team-9_8c.html#a1d83d81a3f106bef52ccf52bf7a7aa88">   71</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="main-team-9_8c.html#a1d83d81a3f106bef52ccf52bf7a7aa88">mostrarMenuBasico</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>{</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    puts(<span class="stringliteral">&quot;\n0. Sair do programa&quot;</span>);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    puts(<span class="stringliteral">&quot;1. Ordenar os valores simétricos por ordem crescente.&quot;</span>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    puts(<span class="stringliteral">&quot;2. Calcular a soma dos elementos.&quot;</span>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    puts(<span class="stringliteral">&quot;3. Calcular o cosseno da segunda metade do vetor.&quot;</span>);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    puts(<span class="stringliteral">&quot;4. Construir a matriz 12 por 12 de permutações.&quot;</span>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    puts(<span class="stringliteral">&quot;5. Identificar o valor mais próximo de 25.&quot;</span>);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    puts(<span class="stringliteral">&quot;6. Listar os valores divisíveis por três.&quot;</span>);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    puts(<span class="stringliteral">&quot;7. Menu de ajuda.&quot;</span>);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    puts(<span class="stringliteral">&quot;10. Avançar para o menu de funções avançadas.&quot;</span>);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
+</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="main-team-9_8c.html#a099494568a6148eceff4bd4cf442d258">   85</a></span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="main-team-9_8c.html#a099494568a6148eceff4bd4cf442d258">mostrarMenuAvancado</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>{</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    puts(<span class="stringliteral">&quot;\n0. Voltar ao menu básico.&quot;</span>);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    puts(<span class="stringliteral">&quot;1. Combinar o primeiro vetor com um novo vetor.&quot;</span>);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    puts(<span class="stringliteral">&quot;2. Identificar os números primos no vetor inicial.&quot;</span>);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    puts(<span class="stringliteral">&quot;3. Calcular a matriz 12 por 12 do produto com um novo vetor.&quot;</span>);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    puts(<span class="stringliteral">&quot;4. Apresentar a transposta da matriz do produto.&quot;</span>);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="foldopen" id="foldopen00101" data-start="{" data-end="}">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="main-team-9_8c.html#a7f7874102cf562d74f5da3074a54a385">  101</a></span><span class="keyword">static</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="main-team-9_8c.html#a7f7874102cf562d74f5da3074a54a385">executarAvancada</a>(<span class="keywordtype">int</span> opcao, <span class="keyword">const</span> <span class="keywordtype">int</span> vetor[12], <span class="keywordtype">bool</span> *temProduto)</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>{</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">switch</span> (opcao)</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">case</span> 1:</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keywordflow">case</span> 3:</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        {</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            <span class="keywordtype">int</span> novo[12];</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="main-team-9_8c.html#a9537ab9942c37a757ed01b91316737dc">lerVetor</a>(novo))</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            <span class="keywordflow">if</span> (opcao == 1)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>                <a class="code hl_function" href="functions-team-9_8c.html#aa39ca8697f513dd13b96536cc1e15608">OP21</a>(vetor, novo);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>            {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>                <a class="code hl_function" href="functions-team-9_8c.html#ae203db74d4cdf58e00005d562559f24c">OP23</a>(vetor, novo);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                *temProduto = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        }</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">case</span> 2:</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            <a class="code hl_function" href="functions-team-9_8c.html#a77557af0bd7b61cf8b230250d7a69195">OP22</a>(vetor);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">case</span> 4:</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            <span class="keywordflow">if</span> (*temProduto)</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                <a class="code hl_function" href="functions-team-9_8c.html#a9beeb82c5a052cf39ea7226866532b41">OP24</a>();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>                puts(<span class="stringliteral">&quot;Para utilizar esta função tem primeiro que utilizar a função 3 avançada!&quot;</span>);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    }</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}</div>
+</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="foldopen" id="foldopen00138" data-start="{" data-end="}">
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="main-team-9_8c.html#a0ddf1224851353fc92bfbff6f499fa97">  138</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="main-team-9_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> *argv[])</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>{</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">if</span> (argc == 2 &amp;&amp; strcmp(argv[1], <span class="stringliteral">&quot;--help&quot;</span>) == 0)</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <a class="code hl_function" href="functions-team-9_8c.html#a5d6f71d2048d84a25d01135f818b5cc1">HelpMenu</a>();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordflow">if</span> (argc != 1)</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        fprintf(stderr, <span class="stringliteral">&quot;Uso: %s [--help]\n&quot;</span>, argv[0]);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">return</span> EXIT_FAILURE;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordtype">int</span> vetor[12];</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="main-team-9_8c.html#a9537ab9942c37a757ed01b91316737dc">lerVetor</a>(vetor))</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <span class="keywordflow">return</span> ferror(stdin) ? EXIT_FAILURE : EXIT_SUCCESS;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordtype">bool</span> avancado = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">bool</span> temProduto = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordflow">for</span> (;;)</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordflow">if</span> (avancado)</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <a class="code hl_function" href="main-team-9_8c.html#a099494568a6148eceff4bd4cf442d258">mostrarMenuAvancado</a>();</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <a class="code hl_function" href="main-team-9_8c.html#a1d83d81a3f106bef52ccf52bf7a7aa88">mostrarMenuBasico</a>();</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        printf(<span class="stringliteral">&quot;Digita o número da funcionalidade que desejas utilizar: &quot;</span>);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        <span class="keywordtype">int</span> opcao = <a class="code hl_function" href="main-team-9_8c.html#ab682128e47a6386a0abcb2a843d4eb8a">lerInteiro</a>(0, avancado ? 4 : 10);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        <span class="keywordflow">if</span> (opcao == EOF)</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>        <span class="keywordflow">if</span> (avancado)</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        {</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            <span class="keywordflow">if</span> (opcao == 0)</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                avancado = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="main-team-9_8c.html#a7f7874102cf562d74f5da3074a54a385">executarAvancada</a>(opcao, vetor, &amp;temProduto))</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        }</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        {</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>            <span class="keywordflow">switch</span> (opcao)</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>            {</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>                <span class="keywordflow">case</span> 0:</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>                    <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>                <span class="keywordflow">case</span> 1:</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>                    <a class="code hl_function" href="functions-team-9_8c.html#acd119e7997e2c2cbfba03382da911176">OP1</a>(vetor);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                <span class="keywordflow">case</span> 2:</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                    <a class="code hl_function" href="functions-team-9_8c.html#aeb32aaf4005e5581c6fa3dafc4f57d65">OP2</a>(vetor);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                <span class="keywordflow">case</span> 3:</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                    <a class="code hl_function" href="functions-team-9_8c.html#ab49344d75e3fdd0dea720021acf6d264">OP3</a>(vetor);</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>                <span class="keywordflow">case</span> 4:</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>                    <a class="code hl_function" href="functions-team-9_8c.html#a39d0ad97c1e26a856c63d6980feeea50">OP4</a>(vetor);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>                <span class="keywordflow">case</span> 5:</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>                    <a class="code hl_function" href="functions-team-9_8c.html#a4c881369d4443c08d2f3c46d549fd946">OP5</a>(vetor);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>                <span class="keywordflow">case</span> 6:</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>                    <a class="code hl_function" href="functions-team-9_8c.html#a30506e5b363b10553fe8a2ef945d0e2f">OP6</a>(vetor);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>                <span class="keywordflow">case</span> 7:</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>                    <a class="code hl_function" href="functions-team-9_8c.html#a0292e5dc1380726a2df9f4c0ca8da1f8">OPH</a>();</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>                <span class="keywordflow">case</span> 10:</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>                    avancado = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>                    <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>                <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>                    puts(<span class="stringliteral">&quot;Opção inválida. Escolhe uma opção de 0 a 7 ou a opção 10.&quot;</span>);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>                    <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>            }</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        }</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        printf(<span class="stringliteral">&quot;\nPressiona 0 para voltar ao menu: &quot;</span>);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="main-team-9_8c.html#ab682128e47a6386a0abcb2a843d4eb8a">lerInteiro</a>(0, 0) == EOF)</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    }</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordflow">return</span> ferror(stdin) ? EXIT_FAILURE : EXIT_SUCCESS;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>}</div>
+</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="ttc" id="afunctions-team-9_8c_html_a0292e5dc1380726a2df9f4c0ca8da1f8"><div class="ttname"><a href="functions-team-9_8c.html#a0292e5dc1380726a2df9f4c0ca8da1f8">OPH</a></div><div class="ttdeci">void OPH(void)</div><div class="ttdoc">Mostra a ajuda resumida dentro do menu.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00176">functions-team-9.c:176</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_a30506e5b363b10553fe8a2ef945d0e2f"><div class="ttname"><a href="functions-team-9_8c.html#a30506e5b363b10553fe8a2ef945d0e2f">OP6</a></div><div class="ttdeci">void OP6(const int original[12])</div><div class="ttdoc">Mostra os elementos divisíveis por três.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00156">functions-team-9.c:156</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_a39d0ad97c1e26a856c63d6980feeea50"><div class="ttname"><a href="functions-team-9_8c.html#a39d0ad97c1e26a856c63d6980feeea50">OP4</a></div><div class="ttdeci">void OP4(const int original[12])</div><div class="ttdoc">Mostra 12 permutações circulares do vetor numa matriz 12 por 12.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00132">functions-team-9.c:132</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_a4c881369d4443c08d2f3c46d549fd946"><div class="ttname"><a href="functions-team-9_8c.html#a4c881369d4443c08d2f3c46d549fd946">OP5</a></div><div class="ttdeci">void OP5(const int original[12])</div><div class="ttdoc">Mostra o elemento mais próximo de 25; em empate mantém o primeiro.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00145">functions-team-9.c:145</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_a5d6f71d2048d84a25d01135f818b5cc1"><div class="ttname"><a href="functions-team-9_8c.html#a5d6f71d2048d84a25d01135f818b5cc1">HelpMenu</a></div><div class="ttdeci">void HelpMenu(void)</div><div class="ttdoc">Mostra a ajuda da opção –help.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00007">functions-team-9.c:7</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_a77557af0bd7b61cf8b230250d7a69195"><div class="ttname"><a href="functions-team-9_8c.html#a77557af0bd7b61cf8b230250d7a69195">OP22</a></div><div class="ttdeci">void OP22(const int original[12])</div><div class="ttdoc">Mostra os números primos encontrados no vetor inicial.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00219">functions-team-9.c:219</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_a9beeb82c5a052cf39ea7226866532b41"><div class="ttname"><a href="functions-team-9_8c.html#a9beeb82c5a052cf39ea7226866532b41">OP24</a></div><div class="ttdeci">void OP24(void)</div><div class="ttdoc">Mostra a transposta da última matriz calculada por OP23.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00280">functions-team-9.c:280</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_aa39ca8697f513dd13b96536cc1e15608"><div class="ttname"><a href="functions-team-9_8c.html#aa39ca8697f513dd13b96536cc1e15608">OP21</a></div><div class="ttdeci">void OP21(const int original[12], const int novo[12])</div><div class="ttdoc">Combina a primeira metade do vetor inicial com a segunda do novo.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00204">functions-team-9.c:204</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_ab49344d75e3fdd0dea720021acf6d264"><div class="ttname"><a href="functions-team-9_8c.html#ab49344d75e3fdd0dea720021acf6d264">OP3</a></div><div class="ttdeci">void OP3(const int original[12])</div><div class="ttdoc">Mostra os cossenos dos elementos de índice 6 a 11, em radianos.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00115">functions-team-9.c:115</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_acd119e7997e2c2cbfba03382da911176"><div class="ttname"><a href="functions-team-9_8c.html#acd119e7997e2c2cbfba03382da911176">OP1</a></div><div class="ttdeci">void OP1(const int original[12])</div><div class="ttdoc">Mostra os simétricos do vetor por ordem crescente.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00074">functions-team-9.c:74</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_ae203db74d4cdf58e00005d562559f24c"><div class="ttname"><a href="functions-team-9_8c.html#ae203db74d4cdf58e00005d562559f24c">OP23</a></div><div class="ttdeci">void OP23(const int original[12], const int novo[12])</div><div class="ttdoc">Guarda e mostra a matriz do produto externo dos dois vetores.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00265">functions-team-9.c:265</a></div></div>
+<div class="ttc" id="afunctions-team-9_8c_html_aeb32aaf4005e5581c6fa3dafc4f57d65"><div class="ttname"><a href="functions-team-9_8c.html#aeb32aaf4005e5581c6fa3dafc4f57d65">OP2</a></div><div class="ttdeci">void OP2(const int original[12])</div><div class="ttdoc">Calcula e mostra a soma dos 12 elementos.</div><div class="ttdef"><b>Definição</b> <a href="functions-team-9_8c_source.html#l00104">functions-team-9.c:104</a></div></div>
+<div class="ttc" id="afunctions-team-9_8h_html"><div class="ttname"><a href="functions-team-9_8h.html">functions-team-9.h</a></div></div>
+<div class="ttc" id="amain-team-9_8c_html_a099494568a6148eceff4bd4cf442d258"><div class="ttname"><a href="main-team-9_8c.html#a099494568a6148eceff4bd4cf442d258">mostrarMenuAvancado</a></div><div class="ttdeci">static void mostrarMenuAvancado(void)</div><div class="ttdoc">Apresenta as opções do menu avançado.</div><div class="ttdef"><b>Definição</b> <a href="#l00085">main-team-9.c:85</a></div></div>
+<div class="ttc" id="amain-team-9_8c_html_a0ddf1224851353fc92bfbff6f499fa97"><div class="ttname"><a href="main-team-9_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a></div><div class="ttdeci">int main(int argc, char *argv[])</div><div class="ttdoc">Trata a ajuda, lê o vetor e gere os dois menus.</div><div class="ttdef"><b>Definição</b> <a href="#l00138">main-team-9.c:138</a></div></div>
+<div class="ttc" id="amain-team-9_8c_html_a1d83d81a3f106bef52ccf52bf7a7aa88"><div class="ttname"><a href="main-team-9_8c.html#a1d83d81a3f106bef52ccf52bf7a7aa88">mostrarMenuBasico</a></div><div class="ttdeci">static void mostrarMenuBasico(void)</div><div class="ttdoc">Apresenta as opções do menu básico.</div><div class="ttdef"><b>Definição</b> <a href="#l00071">main-team-9.c:71</a></div></div>
+<div class="ttc" id="amain-team-9_8c_html_a7f7874102cf562d74f5da3074a54a385"><div class="ttname"><a href="main-team-9_8c.html#a7f7874102cf562d74f5da3074a54a385">executarAvancada</a></div><div class="ttdeci">static bool executarAvancada(int opcao, const int vetor[12], bool *temProduto)</div><div class="ttdoc">Executa uma opção do menu avançado.</div><div class="ttdef"><b>Definição</b> <a href="#l00101">main-team-9.c:101</a></div></div>
+<div class="ttc" id="amain-team-9_8c_html_a9537ab9942c37a757ed01b91316737dc"><div class="ttname"><a href="main-team-9_8c.html#a9537ab9942c37a757ed01b91316737dc">lerVetor</a></div><div class="ttdeci">static bool lerVetor(int vetor[12])</div><div class="ttdoc">Lê os 12 elementos do vetor inicial ou de um novo vetor.</div><div class="ttdef"><b>Definição</b> <a href="#l00057">main-team-9.c:57</a></div></div>
+<div class="ttc" id="amain-team-9_8c_html_ab682128e47a6386a0abcb2a843d4eb8a"><div class="ttname"><a href="main-team-9_8c.html#ab682128e47a6386a0abcb2a843d4eb8a">lerInteiro</a></div><div class="ttdeci">static int lerInteiro(int minimo, int maximo)</div><div class="ttdoc">Lê um inteiro dentro de um intervalo fechado.</div><div class="ttdef"><b>Definição</b> <a href="#l00017">main-team-9.c:17</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_050edd66366d13764f98250ef6db77f6.html">code</a></li><li class="navelem"><a href="main-team-9_8c.html">main-team-9.c</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
