@@ -1,0 +1,23 @@
+# Documentação das funções da versão entregue (new/code).
+PROJECT_NAME           = "LP 329AF1 - Grupo 9"
+PROJECT_BRIEF          = "Operações com vetores e matrizes em C"
+OUTPUT_DIRECTORY       = html
+INPUT                  = ../code/main-team-9.c ../code/functions-team-9.c ../code/functions-team-9.h
+FILE_PATTERNS          = *.c *.h
+RECURSIVE              = NO
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_AS_ERROR          = NO
+HTML_TIMESTAMP         = NO
+HTML_COLORSTYLE_HUE    = 210
+OUTPUT_LANGUAGE        = Portuguese
+USE_MDFILE_AS_MAINPAGE = README.md
