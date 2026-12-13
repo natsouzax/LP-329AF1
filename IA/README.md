@@ -1,6 +1,6 @@
 # Proposta 329AF1 — versão de revisão
 
-Esta pasta reúne a versão de código de `projeto/code` do repositório, com comentários das funções, a configuração Doxygen e o relatório atualizado. Os ficheiros originais e o repositório online não foram substituídos por esta cópia.
+Esta pasta reúne a versão de código de `new/code` do repositório, com comentários das funções, a configuração Doxygen e o relatório atualizado. Os ficheiros originais e o repositório online não foram substituídos por esta cópia.
 
 ## Conteúdo
 
