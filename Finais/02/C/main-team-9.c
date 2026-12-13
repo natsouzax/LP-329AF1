@@ -20,15 +20,14 @@ int main (int argc,char *argv[])
     // Verifica se foi passado o argumento --help na linha de comandos
     if (argc == 2)
     {
-        for (int i = 0; i < argc; i++)
+        
+        if (strcmp(argv[1], "--help") == 0)
         {
-            if (strcmp(argv[1], "--help") == 0)
-            {
-                HelpMenu();
-                return 0;
-            }
-        return 1;
+            HelpMenu();
+            return 0;
         }
+        return 1;
+
     }
     if (argc == 1)
     {
