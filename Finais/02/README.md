@@ -2,6 +2,12 @@
 
 **Grupo 9 · Proposta 329AF1 · Laboratórios de Programação · UBI**
 
+[Repositório do projeto no GitHub](https://github.com/natsouzax/LP-329AF1)
+
+[Versão entregue — Grupo 9](https://github.com/natsouzax/LP-329AF1/Finais/02)
+
+[Versão protótipo — Grupo 9](https://github.com/natsouzax/LP-329AF1/originais)
+
 O programa lê **12 inteiros entre 2 e 26**, valida a entrada e usa o vetor para calcular estatísticas, aplicar filtros e construir matrizes.
 
 [Código C](C/) · [Documentação HTML](Doxygen/html/index.html) · [Relatório em PDF](Relatorio/oficial.pdf)

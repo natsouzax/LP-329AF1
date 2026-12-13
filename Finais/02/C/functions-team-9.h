@@ -18,7 +18,7 @@ void exibirMenuAjuda (void);
 void novaSegundaMetade (int original[12]);
 void elementosPrimos (int original[12]);
 void matrizProduto12 (int original[12]);
-void matrizTransposta ();
+void matrizTransposta (void);
 
 // Menu de ajuda da linha de comandos (--help)
 void HelpMenu (void);

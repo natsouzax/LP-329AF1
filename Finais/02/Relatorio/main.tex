@@ -226,7 +226,7 @@ Para alcançar os objetivos estabelecidos, seguiu-se uma metodologia incremental
 O processo de desenvolvimento compreendeu cinco etapas ordenadas:
 \begin{enumerate}
     \item análise detalhada da proposta de trabalho e levantamento dos requisitos funcionais e de validação;
-    \item construção de um protótipo inicial (\texttt{functions-team-9}) para verificação isolada da leitura, ordenação, soma e cálculo trigonométrico;
+    \item desenvolvimento e verificação do protótipo em C arquivado em \texttt{originais/c};
     \item reestruturação do projeto nos módulos \texttt{functions-team-9.h}, \texttt{functions-team-9.c} e \texttt{main-team-9.c};
     \item implementação do menu avançado, do controlo de estado entre operações e da opção de ajuda na linha de comandos;
     \item execução de testes sistemáticos e elaboração da documentação técnica final.
@@ -235,7 +235,7 @@ O processo de desenvolvimento compreendeu cinco etapas ordenadas:
 \section{Organização do Documento}
 Para além do presente capítulo introdutório, este relatório encontra-se organizado em cinco capítulos adicionais e dois anexos. No Capítulo~\ref{cap:estado_arte} apresenta-se o estado-da-arte relativo à linguagem C e a ferramentas de processamento em consola, bem como trabalhos relacionados; no Capítulo~\ref{cap:planeamento} detalha-se o planeamento do sistema, especificando os requisitos de \textit{software} e as tecnologias selecionadas.
 
-No Capítulo~\ref{cap:execucao} descreve-se a arquitetura modular, as dependências e os procedimentos de compilação e execução; no Capítulo~\ref{cap:testes} expõem-se a especificação, execução e análise crítica dos testes realizados. No Capítulo~\ref{cap:conclusao} sintetizam-se as conclusões principais e delineiam-se propostas de trabalho futuro. Por fim, o Anexo~\ref{anexo:versao_final} apresenta as listagens completas do código-fonte da versão final e o Anexo~\ref{anexo:prototipo} reúne o código do protótipo inicial e o respetivo \textit{makefile}.
+No Capítulo~\ref{cap:execucao} descreve-se a arquitetura modular, as dependências e os procedimentos de compilação e execução; no Capítulo~\ref{cap:testes} expõem-se a especificação, execução e análise crítica dos testes realizados. No Capítulo~\ref{cap:conclusao} sintetizam-se as conclusões principais e delineiam-se propostas de trabalho futuro. Por fim, o Anexo~\ref{anexo:versao_final} apresenta as listagens completas do código-fonte da versão final e o Anexo~\ref{anexo:prototipo} reúne o código histórico do protótipo em \texttt{originais/c}.
 
 % ==============================================================================
 % CAPÍTULO 2: ESTADO-DA-ARTE E TRABALHOS RELACIONADOS
@@ -278,7 +278,7 @@ De acordo com a especificação da proposta \cite{enunciado_lp}, o sistema deve 
     \item validar na inicialização a leitura de 12 números inteiros pertencentes ao intervalo fechado $[2, 26]$, rejeitando valores exteriores a esse domínio;
     \item disponibilizar no menu básico sete operações principais: ordenação crescente dos valores simétricos (\texttt{ordenarEspelhar}), soma total dos elementos (\texttt{somarElementos}), cálculo do cosseno da segunda metade do vetor (\texttt{cosSegundaMetade}), geração de matriz de permutações circulares (\texttt{matrizPermutada12}), identificação do elemento mais próximo de 25 (\texttt{elementoMaisProximo25}), listagem de múltiplos de três (\texttt{elementosDivisiveis3}) e exibição de ajuda (\texttt{exibirMenuAjuda});
     \item disponibilizar no menu avançado a combinação de vetores, a identificação de primos, o produto externo e a transposição da matriz resultante;
-    \item suportar o argumento \texttt{--help} na linha de comandos através da função \texttt{HelpMenu} e bloquear a execução de \texttt{matrizTransposta} enquanto \texttt{matrizProduto12} não tiver sido executada.
+    \item suportar o argumento \verb|--help| na linha de comandos através da função \texttt{HelpMenu} e bloquear a execução de \texttt{matrizTransposta} enquanto \texttt{matrizProduto12} não tiver sido executada.
 \end{itemize}
 
 Como requisitos não funcionais, exige-se a modularização do código-fonte em ficheiros distintos, a compilação sem erros utilizando compiladores padrão de C e a apresentação clara dos resultados na consola. Nas secções seguintes detalha-se o comportamento algorítmico de cada funcionalidade.
@@ -410,7 +410,7 @@ A função \texttt{elementoMaisProximo25} analisa os 12 elementos do vetor inici
     }
 \end{lstlisting}
 
-A comparação usa a distância absoluta a 25. Quando 24 e 26 ocorrem sem que 25 esteja presente, a função mostra os dois valores empatados. Se encontrar 25, apresenta apenas esse valor.
+A comparação usa a distância absoluta a 25. Quando 24 e 26 ocorrem sem que 25 esteja presente, a função mostra os dois valores empatados na ordem em que aparecem no vetor. Se encontrar 25, apresenta apenas esse valor.
 
 \subsection{Listagem dos Elementos Divisíveis por Três}
 Na função \texttt{elementosDivisiveis3} (Anexo~\ref{anexo:final_funcoes}), verificam-se os elementos cujo resto da divisão inteira por três é nulo (\texttt{\% 3 == 0}), recorrendo à variável de sinalização \texttt{algum} para detetar a existência de ocorrências, conforme ilustrado na Listagem~\ref{lst:op6}.
@@ -439,7 +439,7 @@ Sempre que um elemento satisfaz a condição de divisibilidade, a variável \tex
 O módulo \texttt{functions-team-9.c} (Anexo~\ref{anexo:final_funcoes}) reúne as quatro operações avançadas e as duas funções de ajuda.
 
 \subsection{Combinação de Metades de Dois Vetores}
-A função \texttt{novaSegundaMetade} começa por solicitar a leitura validada de 12 novos inteiros no intervalo $[2, 26]$ para o vetor \texttt{Novo[12]}. Em seguida, constrói um vetor resultante \texttt{comb[12]} juntando as duas metades, conforme mostrado na Listagem~\ref{lst:op21}.
+A função \texttt{novaSegundaMetade} lê 12 inteiros em \texttt{Novo[12]}. Tal como em \texttt{matrizProduto12}, lê cada posição com \verb|%i|, repete a leitura se o valor sair de $[2, 26]$ e termina com \texttt{EXIT\_FAILURE} se a leitura falhar. Em seguida, constrói um vetor resultante \texttt{comb[12]} juntando as duas metades, conforme mostrado na Listagem~\ref{lst:op21}.
 
 \begin{lstlisting}[caption={Combinação da primeira metade do vetor inicial com a segunda metade do novo vetor na função novaSegundaMetade.}, label={lst:op21}]
     int comb[12];
@@ -456,34 +456,15 @@ Ao longo de seis iterações, copiam-se os primeiros seis elementos de \texttt{o
 \subsection{Identificação de Números Primos no Vetor Inicial}
 Dado que os valores de entrada pertencem ao intervalo $[2, 26]$, qualquer número composto nesse domínio admite pelo menos um divisor menor ou igual a $\sqrt{26}$ (isto é, até cinco). Assim, a função \texttt{elementosPrimos} (Anexo~\ref{anexo:final_funcoes}) testa apenas divisões pelos inteiros de dois a cinco, conforme apresentado na Listagem~\ref{lst:op22_loop}.
 
-\begin{lstlisting}[caption={Ciclo de contagem de divisores entre dois e cinco para deteção de primalidade na função elementosPrimos.}, label={lst:op22_loop}]
-    /* Testa divisibilidade pelos candidatos de 2 a 5 */
-    for (int j = 2; j <= 5; j++)
-    {
-        if (original[i] == j)
-            igual = 1;
-        else if (original[i] % j != 0)
-            primo = primo + 1;
-    }
-\end{lstlisting}
+\lstinputlisting[caption={Ciclo de contagem de divisores entre dois e cinco para deteção de primalidade na função elementosPrimos.}, label={lst:op22_loop}, firstline=329, lastline=342, firstnumber=1, gobble=8]{../C/functions-team-9.c}
 
 Quando o elemento avaliado coincide com um dos divisores testados, ativa-se a variável \texttt{igual = 1}; nos restantes casos, cada divisão não exata incrementa o contador \texttt{primo}. A decisão final sobre a primalidade baseia-se nas condições exibidas na Listagem~\ref{lst:op22_cond}.
 
-\begin{lstlisting}[caption={Validação final das condições de primalidade após o ciclo de divisões na função elementosPrimos.}, label={lst:op22_cond}]
-    /* Números maiores que 5 exigem 4 falhas de divisão; menores exigem 3 */
-    if (igual == 0 && primo == 4)
-    {
-        printf("%i, ", original[i]);
-    }
-    else if (igual == 1 && primo == 3)
-    {
-        printf("%i, ", original[i]);
-    }
-\end{lstlisting}
+\lstinputlisting[caption={Validação final das condições de primalidade após o ciclo de divisões na função elementosPrimos.}, label={lst:op22_cond}, firstline=344, lastline=359, firstnumber=1, gobble=8]{../C/functions-team-9.c}
 
 Os números superiores a cinco (\texttt{igual == 0}) têm de falhar nos quatro divisores (\texttt{primo == 4}) para serem classificados como primos, enquanto os valores entre dois e cinco (\texttt{igual == 1}) exigem três falhas (\texttt{primo == 3}), validando dois, três e cinco e excluindo o quatro.
 
-\subsection{Produto Vetorial Gerador de Matriz \texorpdfstring{$12 \times 12$}{12x12}}
+\subsection{Produto Externo Gerador de Matriz \texorpdfstring{$12 \times 12$}{12x12}}
 A matriz global \texttt{matrizG} guarda o resultado de \texttt{matrizProduto12}. Depois de ler \texttt{Novo[12]}, a função calcula o produto externo conforme a Listagem~\ref{lst:op23}.
 
 \begin{lstlisting}[caption={Cálculo do produto entre os dois vetores e armazenamento na matriz global na função matrizProduto12.}, label={lst:op23}]
@@ -503,7 +484,7 @@ A matriz global \texttt{matrizG} guarda o resultado de \texttt{matrizProduto12}.
 Cada célula $(i, j)$ recebe o produto \texttt{original[i] * Novo[j]}, sendo simultaneamente copiada para \texttt{matrizG} e impressa na consola em formato matricial.
 
 \subsection{Cálculo da Matriz Transposta}
-A função \texttt{matrizTransposta} (Anexo~\ref{anexo:final_funcoes}) declara a matriz local \texttt{matrizT[12][12]} e preenche-a permutando os índices de linha e coluna da matriz global \texttt{matrizG}, conforme ilustrado na Listagem~\ref{lst:op24}.
+A função \texttt{matrizTransposta} (Anexo~\ref{anexo:final_funcoes}) não recebe argumentos. Lê o produto guardado e declara a matriz local \texttt{matrizT[12][12]} e preenche-a permutando os índices de linha e coluna da matriz global \texttt{matrizG}, conforme ilustrado na Listagem~\ref{lst:op24}.
 
 \begin{lstlisting}[caption={Transposição da matriz armazenada globalmente na função matrizTransposta.}, label={lst:op24}]
     /* Permuta índices de linha e coluna para obter a matriz transposta */
@@ -523,13 +504,13 @@ A atribuição \texttt{matrizT[i][j] = matrizG[j][i]} transfere o elemento da li
 \subsection{Página de Ajuda Interna no Menu}
 A função \texttt{exibirMenuAjuda} (Anexo~\ref{anexo:final_funcoes}) apresenta um guia resumido diretamente na consola quando selecionada a opção \texttt{7} no menu básico, sintetizando três aspetos essenciais:
 \begin{itemize}
-    \item os modos de invocação do executável na linha de comandos (\texttt{./trabalho} ou \texttt{./trabalho -{}-help});
+    \item os comandos \verb|./trabalho| e \verb|./trabalho --help|;
     \item a descrição resumida das funcionalidades disponíveis no menu básico (opções \texttt{0} a \texttt{7} e \texttt{10});
     \item a descrição das operações do menu avançado (opções \texttt{0} a \texttt{4}), destacando a dependência prévia da opção \texttt{3} para o cálculo da transposta.
 \end{itemize}
 
 \subsection{Ajuda via Linha de Comandos}
-A função \texttt{HelpMenu} (Anexo~\ref{anexo:final_funcoes}) apresenta o manual detalhado quando \texttt{main} recebe o argumento \texttt{--help}. Para além de documentar todos os menus, especifica a restrição de domínio $[2, 26]$, o retorno aos menus através da tecla \texttt{0} e a necessidade da opção \texttt{-lm} na compilação.
+A função \texttt{HelpMenu} (Anexo~\ref{anexo:final_funcoes}) apresenta o manual detalhado quando \texttt{main} recebe o argumento \verb|--help|. Para além de documentar todos os menus, especifica a restrição de domínio $[2, 26]$, o retorno aos menus através da tecla \texttt{0} e a necessidade da opção \texttt{-lm} na compilação.
 
 \section{Tecnologias Importantes}
 \label{sec:tecnologias}
@@ -585,7 +566,14 @@ A arquitetura da versão final encontra-se distribuída por três ficheiros prin
     \item \textbf{Controlo Principal (\texttt{main-team-9.c}, Anexo~\ref{anexo:final_main}):} trata os argumentos \texttt{argc} e \texttt{argv}, valida a leitura inicial do vetor \texttt{Nr[12]} e gere a máquina de estados entre o menu básico (\texttt{estado = 0}) e o menu avançado (\texttt{estado = 1}).
 \end{itemize}
 
-Para garantir a integridade dos dados na opção quatro do menu avançado, implementou-se a variável de controlo \texttt{foi}, inicializada a zero. Ao selecionar a opção que chama \texttt{matrizProduto12}, essa variável assume o valor um, desbloqueando o acesso à função \texttt{matrizTransposta} e impedindo o cálculo da transposta sobre memória não inicializada.
+O código e os materiais das duas versões estão disponíveis nas seguintes ligações:
+\begin{itemize}
+    \item \href{https://github.com/natsouzax/LP-329AF1}{Repositório do projeto no GitHub};
+    \item \href{https://github.com/natsouzax/LP-329AF1/tree/main/Finais/02}{Versão entregue --- Grupo 9};
+    \item \href{https://github.com/natsouzax/LP-329AF1/tree/main/originais}{Versão protótipo --- Grupo 9}.
+\end{itemize}
+
+Para garantir a integridade dos dados na opção quatro do menu avançado, implementou-se a variável de controlo \texttt{foi}, inicializada a zero. A opção 3 coloca-a a um e chama \texttt{matrizProduto12}. Se a leitura do segundo vetor falhar, o programa termina. Assim, ao voltar ao menu avançado depois da opção 3, a opção 4 pode apresentar a transposta do último produto guardado.
 
 \section{Programa Final}
 \label{sec:programa_final}
@@ -594,102 +582,36 @@ O ficheiro \texttt{main-team-9.c} (Anexo~\ref{anexo:final_main}) centraliza o fl
 \subsection{Tratamento de Argumentos da Linha de Comandos}
 Através da assinatura \texttt{int main(int argc, char *argv[])}, o programa inspeciona os parâmetros recebidos aquando da invocação no terminal, conforme demonstrado na Listagem~\ref{lst:main_args}.
 
-\begin{lstlisting}[caption={Processamento do argumento de ajuda na linha de comandos na função main.}, label={lst:main_args}]
-    // Verifica se foi passado o argumento --help na linha de comandos
-    if (argc == 2)
-    {
-        for (int i = 0; i < argc; i++)
-        {
-            if (strcmp(argv[1], "--help") == 0)
-            {
-                HelpMenu();
-                return 0;
-            }
-        return 1;
-        }
-    }
-\end{lstlisting}
+\lstinputlisting[caption={Processamento do argumento de ajuda na linha de comandos na função main.}, label={lst:main_args}, firstline=21, lastline=31, firstnumber=1, gobble=4]{../C/main-team-9.c}
 
-Quando recebe um argumento adicional, o programa compara \texttt{argv[1]} com \texttt{--help}. Se forem iguais, mostra a ajuda e termina com o código \texttt{0} sem pedir o vetor. Para outro argumento, devolve \texttt{1}.
+Com um único argumento adicional, o programa compara \texttt{argv[1]} com \verb|--help|. Se coincidirem, chama \texttt{HelpMenu()} e termina com o código \texttt{0}, sem pedir o vetor. Outro argumento único dá código \texttt{1}. Com mais de um argumento adicional, chega ao fim de \texttt{main} e devolve \texttt{0} sem apresentar o menu.
 
 \subsection{Leitura e Validação do Vetor Inicial}
 Quando o programa é executado sem argumentos adicionais (\texttt{argc == 1}), solicita-se a introdução de 12 números inteiros para preencher o vetor \texttt{Nr[12]}, aplicando a validação apresentada na Listagem~\ref{lst:main_input}.
 
-\begin{lstlisting}[caption={Leitura e validação do intervalo fechado [2, 26] para os 12 elementos iniciais.}, label={lst:main_input}]
-    for (i = 0; i < 12; i++)
-    {
-     int leitura;
-     do
-     {
-         leitura = scanf("%i", &Nr[i]);
+\lstinputlisting[caption={Leitura e validação dos 12 inteiros iniciais no intervalo de 2 a 26}, label={lst:main_input}, firstline=44, lastline=57, firstnumber=1, gobble=3]{../C/main-team-9.c}
 
-         if (leitura != 1)
-         {
-             printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
-             return 1;
-         }
-     }while(Nr[i] < 2 || Nr[i] > 26);
-    }
-\end{lstlisting}
-
-Se \texttt{scanf} devolver \texttt{1}, foi lido um inteiro. Se esse inteiro estiver fora de $[2, 26]$, o ciclo repete a leitura para a mesma posição. Quando a leitura falha, o programa apresenta uma mensagem e termina com código \texttt{1}.
+A conversão \verb|%i| de \texttt{scanf} aceita, por exemplo, entradas decimais, octais com prefixo \texttt{0} e hexadecimais com prefixo \texttt{0x}. Quando devolve \texttt{1}, foi lido um inteiro. Se o valor estiver fora de $[2, 26]$, a leitura repete-se para a mesma posição. Se a leitura falhar, o programa apresenta uma mensagem e termina com código \texttt{1}.
 
 \subsection{Menu Básico e Controlo de Fluxo}
-Utiliza-se a variável \texttt{estado} para alternar entre o menu básico (\texttt{estado == 0}) e o menu avançado (\texttt{estado == 1}). No menu básico, identificado pela etiqueta \texttt{menu1:}, a leitura da opção escolhida é filtrada segundo a Listagem~\ref{lst:main_menu1}.
+Utiliza-se a variável \texttt{estado} para alternar entre o menu básico (\texttt{estado == 0}) e o menu avançado (\texttt{estado == 1}). No menu básico, identificado pela etiqueta \texttt{menu1:}, o pedido é apresentado antes de \texttt{scanf} e repete-se se a opção inteira estiver fora do conjunto permitido, como mostra a Listagem~\ref{lst:main_menu1}.
 
-\begin{lstlisting}[caption={Validação das opções permitidas no menu básico em main-team-9.c.}, label={lst:main_menu1}]
-    do
-    {
+\lstinputlisting[caption={Validação das opções permitidas no menu básico em main-team-9.c.}, label={lst:main_menu1}, firstline=78, lastline=90, firstnumber=1, gobble=8]{../C/main-team-9.c}
 
-       int  leitura = scanf("%i", &func);
-
-    if (leitura != 1)
-    {
-        printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
-        return 1;
-    }
-        printf("Digita o número da funcionalidade que desejas utilizar: ");
-
-    }while (func != 10 && (func < 0 || func > 7));
-\end{lstlisting}
-
-De seguida, uma estrutura condicional \texttt{if / else if} encaminha a execução para a função correspondente (uma das seis operações básicas ou \texttt{exibirMenuAjuda}), termina o programa caso seja selecionada a opção \texttt{0}, ou altera o estado para \texttt{estado = 1} perante a opção \texttt{10}. Após cada operação (\texttt{func != 10}), o sistema aguarda a introdução de \texttt{0} antes de redesenhar o menu.
+De seguida, uma estrutura condicional \texttt{if / else if} encaminha a execução para a função correspondente (uma das seis operações básicas ou \texttt{exibirMenuAjuda}), termina o programa com código \texttt{1} caso seja selecionada a opção \texttt{0}, ou altera o estado para \texttt{estado = 1} perante a opção \texttt{10}. Após cada operação (\texttt{func != 10}), o sistema aguarda a introdução de \texttt{0} antes de redesenhar o menu.
 
 \subsection{Menu Avançado e Validação de Pré-Requisitos}
 No menu avançado (\texttt{estado == 1}, associado à etiqueta \texttt{menu2:}), a seleção de \texttt{0} repõe \texttt{estado = 0} e regressa a \texttt{menu1:}, enquanto as opções \texttt{1}, \texttt{2} e \texttt{3} invocam \texttt{novaSegundaMetade}, \texttt{elementosPrimos} e \texttt{matrizProduto12}. Na opção \texttt{4}, verifica-se a variável \texttt{foi} antes de permitir o cálculo da transposta, tal como ilustrado na Listagem~\ref{lst:main_menu2}.
 
-\begin{lstlisting}[caption={Controlo de pré-requisito que impede a execução de matrizTransposta antes de matrizProduto12.}, label={lst:main_menu2}]
-    else if (func == 4)
-    {
-        // Garante que a função 3 avançada já foi executada antes de calcular a transposta
-        if (foi != 1)
-        {
-            printf("Para utilizar esta função tem primeiro que utilizar a função 3 avançada!\n");
-            int percebeste = 1;
-            do
-            {
-                printf("Percebeste?\n Então digita 0 para continuar: ");
-                int leitura = scanf("%i", &percebeste);
-                if (leitura != 1)
-                {
-                    printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
-                    return 1;
-                }
-            }while(percebeste != 0);
-            goto menu2;
-        }
-        // Função 4 avançada
-        matrizTransposta();
-    }
-\end{lstlisting}
+\lstinputlisting[caption={Controlo de pré-requisito que impede a execução de matrizTransposta antes de matrizProduto12.}, label={lst:main_menu2}, firstline=204, lastline=225, firstnumber=1, gobble=8]{../C/main-team-9.c}
 
 Se a variável \texttt{foi} ainda não possuir o valor um, o programa exibe um aviso explicativo, solicita confirmação através da tecla \texttt{0} e retorna à etiqueta \texttt{menu2:} sem invocar \texttt{matrizTransposta()}.
 
 \subsection{Evolução desde o Protótipo Inicial}
-A comparação entre o protótipo inicial (\texttt{main-team-9.c} e \texttt{functions-team-9.c}, no Anexo~\ref{anexo:prototipo}) e a versão final evidencia duas correções estruturais relevantes:
+A comparação com o protótipo arquivado em \href{https://github.com/natsouzax/LP-329AF1/tree/main/originais/c}{\texttt{originais/c}} (Anexo~\ref{anexo:prototipo}) evidencia duas correções nas operações do menu básico:
 \begin{itemize}
-    \item na função \texttt{cosenos} do protótipo, o ciclo excedia o limite do vetor (\texttt{i <= tamanho}) e a função \texttt{main} utilizava um ponteiro não inicializado (\texttt{double *v\_coseno}), problema resolvido na versão final através do vetor local \texttt{float coseno[6]} em \texttt{cosSegundaMetade};
-    \item a rotina inicial ordenava diretamente os elementos originais, ao passo que a função \texttt{ordenarEspelhar} passou a calcular e ordenar os valores simétricos num vetor auxiliar separado, preservando os dados lidos inicialmente.
+    \item \texttt{OP4} gerava 11 linhas. Na versão final, \texttt{matrizPermutada12} imprime 12 linhas, com o vetor original na primeira;
+    \item a função \texttt{OP5} comparava as diferenças com sinal face a 25. Podia, por exemplo, escolher 26 mesmo na presença de 25. A função \texttt{elementoMaisProximo25} usa a distância absoluta e apresenta os dois valores distintos quando há empate.
 \end{itemize}
 
 \section{Procedimento de Instalação}
@@ -699,7 +621,7 @@ Para compilar o projeto a partir da linha de comandos na diretoria do código-fo
 gcc -Wall -Wextra main-team-9.c functions-team-9.c -o trabalho -lm
 \end{verbatim}
 
-A compilação também pode ser feita com \texttt{make}, usando o ficheiro do Anexo~\ref{anexo:final_makefile}. Para iniciar o modo interativo, executa-se \texttt{./trabalho}. A opção 7 abre a ajuda no menu. O comando \texttt{./trabalho --help} apresenta a ajuda detalhada sem iniciar o modo interativo.
+A compilação também pode ser feita com \texttt{make}, usando o ficheiro do Anexo~\ref{anexo:final_makefile}. Num terminal Unix, o modo interativo inicia-se com \verb|./trabalho|. A opção 7 abre a ajuda do menu. Para consultar a ajuda sem iniciar o modo interativo, usa-se \verb|./trabalho --help|. Em PowerShell, quando o compilador gerar \texttt{trabalho.exe}, o comando equivalente é \verb|.\trabalho.exe --help|.
 
 \section{Conclusão}
 \label{sec:conclusao_cap4}
@@ -716,34 +638,46 @@ Este capítulo apresenta o processo de verificação experimental da aplicação
 
 \section{Especificação dos Testes}
 \label{sec:especificacao_testes}
-Definiram-se cinco casos de teste funcionais destinados a verificar os limites de domínio, o tratamento de argumentos da linha de comandos, o bloqueio de estados inválidos e a exatidão das operações algébricas e matriciais. Cada teste especifica uma entrada controlada e um critério objetivo de aceitação.
+Foram definidos dez casos para verificar os argumentos, a validação dos dados e as operações sobre vetores e matrizes. Para reproduzir as entradas da Tabela~\ref{tab:resultados_testes}, usam-se os seguintes vetores:
+\begin{verbatim}
+A = 2 3 4 5 6 7 8 9 10 11 12 13
+B = 14 15 16 17 18 19 20 21 22 23 24 25
+E = 24 26 2 3 4 5 6 7 8 9 10 11
+\end{verbatim}
+Cada linha da tabela corresponde a uma nova execução. A coluna de entrada indica um argumento ou a sequência de valores a introduzir, pela ordem apresentada. Substituem-se \texttt{A}, \texttt{B} e \texttt{E} pelas respetivas sequências de inteiros. Nas execuções interativas, o último \texttt{0} sai do menu básico e devolve o código \texttt{1}, como está implementado.
 
 \section{Execução dos Testes}
 \label{sec:execucao_testes}
-Os testes foram executados em ambiente de consola após compilação com \texttt{gcc}. A Tabela~\ref{tab:resultados_testes} resume os cenários avaliados e os respetivos estados de verificação.
+Os dez casos foram executados após compilar o código da versão final descrita na Secção~\ref{sec:implementacao} com GNU Make e GCC, em Windows. A Tabela~\ref{tab:resultados_testes} separa as previsões dos resultados registados na consola.
 
-\begin{table}[h!]
+\begin{table}[htbp]
 \centering
-\caption{Resultados da execução dos casos de teste funcionais sobre a versão final da aplicação.}
+\small
+\caption{Resultados esperados e observados na execução dos testes funcionais.}
 \label{tab:resultados_testes}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.2cm}c@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
 \toprule
-\textbf{Caso de Teste} & \textbf{Entrada / Ação} & \textbf{Resultado Observado} & \textbf{Estado} \\ \midrule
-Ajuda na linha de comandos & Executar \texttt{./trabalho --help} & Apresentação da ajuda sem pedir o vetor inicial. & Passou \\ \midrule
-Validação de domínio & Inserir \texttt{0}, \texttt{1}, \texttt{-4} ou \texttt{27} na leitura inicial & Rejeição dos valores inválidos até introdução de inteiros em $[2, 26]$. & Passou \\ \midrule
-Ordenação de simétricos (\texttt{ordenarEspelhar}) & Vetor válido de 12 elementos em $[2, 26]$ & Apresentação dos valores $-x$ ordenados por ordem crescente. & Passou \\ \midrule
-Proteção da transposição & Selecionar opção \texttt{4} avançada antes da opção \texttt{3} & Bloqueio da operação com aviso ao utilizador e retorno ao menu. & Passou \\ \midrule
-Produto e transposta & Executar opção \texttt{3} seguida da opção \texttt{4} & Geração da matriz produto $12 \times 12$ e da respetiva transposta. & Passou \\ \bottomrule
+\textbf{Caso} & \textbf{Entrada} & \textbf{Resultado esperado} & \textbf{Resultado observado} \\ \midrule
+T1. Ajuda & Argumento \verb|--help| & Mostrar a ajuda sem pedir o vetor. & Mostrou a ajuda detalhada e devolveu \texttt{0}. \\ \midrule
+T2. Argumento inválido & Argumento \verb|--invalido| & Terminar com código \texttt{1}. & Devolveu \texttt{1} sem escrever na consola. \\ \midrule
+T3. Limites e menu & \texttt{0 27 A 9 2 0 0} & Rejeitar os valores \texttt{0} e \texttt{27} do vetor e a opção \texttt{9}. & Voltou a pedir a opção e mostrou a soma \texttt{90}, correspondente aos valores de \texttt{A}. \\ \midrule
+T4. Texto & \texttt{abc} & Mostrar erro e terminar. & Mostrou «Entrada inválida» e devolveu \texttt{1}. \\ \midrule
+T5. Conversão & \texttt{0x1A 010 2 3 4 5 6 7 8 9 10 11 2 0 0} & Ler \texttt{0x1A} como 26 e \texttt{010} como 8. & Mostrou a soma \texttt{99}. \\ \midrule
+T6. Simétricos e permutações & \texttt{A 1 0 4 0 0} & Ordenar de \texttt{-13} a \texttt{-2} e gerar uma matriz de rotações. & Mostrou os 12 simétricos ordenados e as 12 linhas de 12 valores. Cada linha correspondeu à rotação esperada. \\ \midrule
+T7. Empate & \texttt{E 5 0 0} & Mostrar os dois valores à distância 1 de 25. & Mostrou \texttt{24 e 26}. \\ \midrule
+T8. Combinação & \texttt{A 10 1 0 27 B 0 0 0} & Rejeitar \texttt{0} e \texttt{27} no segundo vetor e combinar as metades. & Mostrou \texttt{2 3 4 5 6 7 20 21 22 23 24 25}. \\ \midrule
+T9. Proteção & \texttt{A 10 4 0 0 0} & Bloquear a transposição antes do produto. & Mostrou o aviso, regressou ao menu avançado após \texttt{0} e não apresentou uma matriz. \\ \midrule
+T10. Produto e transposta & \texttt{A 10 3 B 0 4 0 0 0} & Obter o produto externo de \texttt{A} e \texttt{B} e a sua transposta. & Os 144 valores de cada matriz coincidiram com os esperados. Por exemplo, a célula (1, 2) do produto e a célula (2, 1) da transposta deram 30. \\ \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Análise dos Resultados e Aprimoramento}
 \label{sec:analise_testes}
-A versão atual imprime 12 linhas de permutações circulares, usa a distância absoluta para procurar os valores mais próximos de 25 e apresenta a ajuda ao receber \texttt{--help}. Durante a leitura dos vetores, os valores inteiros fora do intervalo são rejeitados e a leitura é repetida. Quando a conversão falha, o programa apresenta uma mensagem e termina.
+A versão atual imprime 12 linhas de permutações circulares, usa a distância absoluta para procurar os valores mais próximos de 25 e apresenta a ajuda ao receber \verb|--help|. Durante a leitura dos vetores, os valores inteiros fora do intervalo são rejeitados e a leitura é repetida. Quando a conversão falha, o programa apresenta uma mensagem e termina.
 
 \section{Conclusão}
 \label{sec:conclusao_cap5}
-A validação experimental demonstrou que a aplicação responde adequadamente aos cenários previstos de utilização e tratamento de erros. As limitações pontuais identificadas nesta análise servem de base direta para as propostas de evolução descritas no capítulo seguinte.
+Nos dez casos executados, os resultados observados coincidiram com os esperados. A execução também confirmou que uma entrada que não possa ser convertida em inteiro termina a sessão. A recuperação dessa entrada é proposta no capítulo seguinte.
 
 % ==============================================================================
 % CAPÍTULO 6: CONCLUSÕES E TRABALHO FUTURO
