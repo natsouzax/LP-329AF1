@@ -1,0 +1,788 @@
+\documentclass[11pt, a4paper]{report}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist[itemize]{label=-, topsep=4pt, itemsep=3pt}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[nohyperlinks]{acronym}
+\usepackage{hyperref}
+
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\lstlistingname}{Listagem}
+\renewcommand{\lstlistlistingname}{Índice de Listagens}
+
+\definecolor{ubiBlue}{RGB}{24, 48, 89}
+\definecolor{ubiAccent}{RGB}{45, 95, 155}
+\definecolor{codeBg}{RGB}{247, 249, 252}
+\definecolor{borderGray}{RGB}{210, 218, 228}
+\definecolor{codeGreen}{RGB}{34, 115, 62}
+\definecolor{codeRed}{RGB}{163, 42, 42}
+
+\raggedbottom
+\emergencystretch=1.5em
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{ubiBlue}}
+  {\chaptername\ \thechapter}{10pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{ubiBlue}}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Laboratórios de Programação -- Proposta 329AF1}
+\fancyhead[R]{\small\color{gray}UBI}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\hypersetup{
+    hypertexnames=false,
+    colorlinks=true,
+    linkcolor=ubiBlue,
+    urlcolor=ubiAccent,
+    pdftitle={Relatório Técnico de Desenvolvimento - Código 329AF1},
+    pdfauthor={Grupo de Laboratórios de Programação - UBI}
+}
+
+\lstset{
+    language=C,
+    basicstyle=\ttfamily\scriptsize,
+    columns=fixed,
+    basewidth=0.48em,
+    keywordstyle=\color{ubiBlue}\bfseries,
+    commentstyle=\color{codeGreen}\itshape,
+    stringstyle=\color{codeRed},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=6pt,
+    xleftmargin=18pt,
+    xrightmargin=2pt,
+    framexleftmargin=16pt,
+    framexrightmargin=4pt,
+    framextopmargin=3pt,
+    framexbottommargin=3pt,
+    backgroundcolor=\color{codeBg},
+    frame=single,
+    rulecolor=\color{borderGray},
+    breaklines=true,
+    breakatwhitespace=true,
+    postbreak=\mbox{\textcolor{ubiAccent}{$\hookrightarrow$}\space},
+    tabsize=4,
+    showstringspaces=false,
+    keepspaces=true,
+    aboveskip=8pt,
+    belowskip=8pt,
+    extendedchars=true,
+    literate=
+        {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+        {é}{{\'e}}1 {ê}{{\^e}}1
+        {í}{{\'i}}1
+        {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+        {ú}{{\'u}}1
+        {ç}{{\c{c}}}1
+        {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+        {É}{{\'E}}1 {Ê}{{\^E}}1
+        {Í}{{\'I}}1
+        {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+        {Ú}{{\'U}}1
+        {Ç}{{\c{C}}}1
+        {ª}{{\textsuperscript{a}}}1 {º}{{\textsuperscript{o}}}1
+        {→}{{$\rightarrow$}}1
+}
+
+\begin{document}
+
+% ==============================================================================
+% CAPA DO RELATÓRIO
+% ==============================================================================
+\begin{titlepage}
+    \noindent
+    \begin{minipage}[c]{0.45\textwidth}
+        \raggedright
+        \includegraphics[height=3cm]{logo_ubi_vprincipal.jpg}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.45\textwidth}
+        \raggedleft
+        \includegraphics[height=2.3cm]{images.png}
+    \end{minipage}
+
+    \vspace{0.8cm}
+    \centering
+    {\Large \textbf{\textcolor{ubiBlue}{UNIVERSIDADE DA BEIRA INTERIOR}}}\\[0.25cm]
+    {\large Faculdade de Engenharia}\\[0.15cm]
+    {\large Licenciatura em Engenharia Informática}\\[0.15cm]
+    {\normalsize \textbf{Laboratórios de Programação}}
+
+    \vspace{1.5cm}
+    \noindent\textcolor{ubiBlue}{\rule{\textwidth}{1.5pt}}\\[0.6cm]
+    {\large \textcolor{ubiAccent}{\textbf{Proposta de Trabalho de Grupo -- Código: 329AF1}}}\\[0.4cm]
+    {\Huge \textbf{\textcolor{ubiBlue}{Manipulação de Vetores, Matrizes e Estatísticas em C}}}\\[0.4cm]
+    {\Large \textit{Relatório Técnico de Desenvolvimento}}\\[0.4cm]
+    \noindent\textcolor{ubiBlue}{\rule{\textwidth}{1.5pt}}
+
+    \vspace{1.6cm}
+    {\large \textbf{Elementos do Grupo:}}\\[0.5cm]
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Nome Completo} & \textbf{Número de Aluno} \\
+        \midrule
+        Alexandru Gabriel Petcu & 57965 \\
+        Arthur Tenente da Silva Mendes & 59229 \\
+        Gabriel Lopes da Silva Pereira & 59320 \\
+        Matheus Bismarck de Oliveira Prestjord & 59446 \\
+        Natan de Souza Oliveira & 57496 \\
+        Vlad Boleac & 59440 \\
+        \bottomrule
+    \end{tabular}
+
+    \vfill
+    {\large \textbf{Covilhã, \today}}
+\end{titlepage}
+
+% ==============================================================================
+% FRONTMATTER (NUMERAÇÃO ROMANA)
+% ==============================================================================
+\pagenumbering{roman}
+
+\chapter*{Agradecimentos}
+Agradece-se aos docentes da unidade curricular de Laboratórios de Programação pela orientação pedagógica, pela disponibilização dos materiais de apoio e pelo acompanhamento técnico ao longo do semestre. Estende-se igualmente o reconhecimento aos colegas de curso e familiares pelo suporte prestado durante a realização deste trabalho.
+
+\chapter*{Resumo}
+O presente relatório documenta a conceção, o planeamento, a implementação e a validação de uma aplicação de consola desenvolvida em linguagem C para manipulação de vetores, matrizes e cálculo estatístico. A realização deste projeto enquadra-se na unidade curricular de Laboratórios de Programação, visando consolidar métodos rigorosos de engenharia de \textit{software} e programação estruturada.
+
+Para concretizar os requisitos especificados, adotou-se uma arquitetura modular distribuída entre ficheiros de cabeçalho e de implementação, separando o processamento algorítmico da interface interativa por menus hierárquicos. O sistema valida a entrada, fornece ajuda no menu e na linha de comandos e bloqueia a transposição até ser calculada a matriz do produto.
+
+A validação funcional abrangeu a ordenação, o produto, a transposição e a ajuda na linha de comandos. O programa verifica o resultado da leitura antes de usar os valores introduzidos.
+
+\vspace{0.6cm}
+\noindent\textbf{Palavras-Chave:} Algoritmia, Engenharia de \textit{Software}, Estatística Computacional, Linguagem C, Matrizes, Programação Modular, Vetores.
+
+\vspace{0.3cm}
+\noindent\textbf{\textit{Keywords}:} \textit{Algorithms}, \textit{Arrays}, \textit{C Language}, \textit{Computational Statistics}, \textit{Matrices}, \textit{Modular Programming}, \textit{Software Engineering}.
+
+\chapter*{Lista de Acrónimos}
+\begin{acronym}[ANSI C]
+    \acro{ANSI C}{American National Standards Institute C}
+    \acro{CLI}{Command-Line Interface}
+    \acro{GCC}{GNU Compiler Collection}
+    \acro{LP}{Laboratórios de Programação}
+    \acro{UBI}{Universidade da Beira Interior}
+\end{acronym}
+
+\tableofcontents
+\listoftables
+\lstlistoflistings
+\clearpage
+
+% ==============================================================================
+% MAINMATTER (NUMERAÇÃO ÁRABE)
+% ==============================================================================
+\pagenumbering{arabic}
+
+% ==============================================================================
+% CAPÍTULO 1: INTRODUÇÃO
+% ==============================================================================
+\chapter{Introdução}
+\label{cap:introducao}
+
+\section{Âmbito, Enquadramento e Motivação}
+Este documento constitui o relatório técnico do projeto prático desenvolvido na unidade curricular de \ac{LP} da \ac{UBI}, correspondente à proposta com o código \texttt{329AF1}. O texto apresenta de forma sistemática todas as etapas de engenharia associadas ao desenvolvimento de uma aplicação de consola em linguagem C.
+
+O projeto insere-se na área científica da Engenharia Informática, abrangendo especificamente as subáreas da Programação Imperativa e da Engenharia de \textit{Software}. A aplicação de princípios de decomposição modular permite transformar especificações algorítmicas em sistemas computacionais fiáveis e fáceis de manter.
+
+A relevância técnica deste trabalho reside na necessidade de dominar a gestão explícita de memória, a indexação de estruturas multidimensionais e a validação rigorosa de dados introduzidos pelo utilizador. Em linguagens de baixo nível, a ausência de controlo sobre limites de vetores ou estados de execução origina falhas críticas que importam prevenir desde a fase de desenho.
+
+\section{Problema e Objetivos do Trabalho}
+O problema endereçado consiste na conceção de um programa interativo capaz de ler uma sequência de 12 números inteiros no intervalo fechado $[2, 26]$ e executar sobre esse conjunto operações aritméticas, trigonométricas, estatísticas e matriciais. Adicionalmente, exige-se que a aplicação forneça documentação através da \ac{CLI} e bloqueie a execução de operações matriciais dependentes quando os respetivos pré-requisitos não se encontram satisfeitos.
+
+O objetivo principal consiste em implementar, compilar e validar uma solução modular em linguagem C que cumpra integralmente as funcionalidades mínimas e avançadas especificadas. Como objetivos secundários, pretende-se separar a lógica de processamento da interface de consola, assegurar a legibilidade do código-fonte e documentar todo o processo segundo as normas de escrita técnica.
+
+\section{Abordagem}
+Para alcançar os objetivos estabelecidos, seguiu-se uma metodologia incremental dividida em fases sequenciais de engenharia. Iniciou-se o desenvolvimento através de um protótipo exploratório para validar os algoritmos base, evoluindo posteriormente para uma arquitetura modular final submetida a testes funcionais.
+
+O processo de desenvolvimento compreendeu cinco etapas ordenadas:
+\begin{enumerate}
+    \item análise detalhada da proposta de trabalho e levantamento dos requisitos funcionais e de validação;
+    \item construção de um protótipo inicial (\texttt{functions-team-9}) para verificação isolada da leitura, ordenação, soma e cálculo trigonométrico;
+    \item reestruturação do projeto nos módulos \texttt{functions-team-9.h}, \texttt{functions-team-9.c} e \texttt{main-team-9.c};
+    \item implementação do menu avançado, do controlo de estado entre operações e da opção de ajuda na linha de comandos;
+    \item execução de testes sistemáticos e elaboração da documentação técnica final.
+\end{enumerate}
+
+\section{Organização do Documento}
+Para além do presente capítulo introdutório, este relatório encontra-se organizado em cinco capítulos adicionais e dois anexos. No Capítulo~\ref{cap:estado_arte} apresenta-se o estado-da-arte relativo à linguagem C e a ferramentas de processamento em consola, bem como trabalhos relacionados; no Capítulo~\ref{cap:planeamento} detalha-se o planeamento do sistema, especificando os requisitos de \textit{software} e as tecnologias selecionadas.
+
+No Capítulo~\ref{cap:execucao} descreve-se a arquitetura modular, as dependências e os procedimentos de compilação e execução; no Capítulo~\ref{cap:testes} expõem-se a especificação, execução e análise crítica dos testes realizados. No Capítulo~\ref{cap:conclusao} sintetizam-se as conclusões principais e delineiam-se propostas de trabalho futuro. Por fim, o Anexo~\ref{anexo:versao_final} apresenta as listagens completas do código-fonte da versão final e o Anexo~\ref{anexo:prototipo} reúne o código do protótipo inicial e o respetivo \textit{makefile}.
+
+% ==============================================================================
+% CAPÍTULO 2: ESTADO-DA-ARTE E TRABALHOS RELACIONADOS
+% ==============================================================================
+\chapter{Estado-da-Arte e Trabalhos Relacionados}
+\label{cap:estado_arte}
+
+\section{Introdução}
+Este capítulo contextualiza o suporte tecnológico subjacente ao desenvolvimento de aplicações numéricas em ambiente de consola. A Secção~\ref{sec:estado_arte} aborda o estado-da-arte da linguagem C e da programação modular, enquanto a Secção~\ref{sec:trabalhos_relacionados} analisa ferramentas semelhantes de processamento interativo em terminal, concluindo-se o capítulo na Secção~\ref{sec:conclusao_cap2}.
+
+\section{Estado-da-Arte}
+\label{sec:estado_arte}
+A linguagem C, formalizada originalmente por Kernighan e Ritchie e normalizada internacionalmente pela norma ISO/IEC 9899 \cite{kr1988, iso_c}, mantém-se como uma referência fundamental no ensino de programação e no desenvolvimento de sistemas de elevado desempenho. A sua eficiência resulta do acesso direto à memória através de \textit{arrays} contíguos e de um modelo de compilação estática que produz código máquina nativo com reduzido \textit{overhead} de execução \cite{iso_c}.
+
+Na engenharia de \textit{software} em C, a decomposição de programas em unidades de compilação independentes constitui uma prática consolidada \cite{kr1988}. A separação entre ficheiros de cabeçalho (\texttt{.h}), que expõem apenas as assinaturas das funções, e ficheiros de implementação (\texttt{.c}), que encapsulam os algoritmos, reduz o acoplamento entre componentes e facilita a reutilização de código.
+
+\section{Trabalhos Relacionados}
+\label{sec:trabalhos_relacionados}
+No domínio do processamento matemático em linha de comandos, existem ferramentas consolidadas como o GNU Octave e calculadoras científicas em terminal que permitem manipular vetores e matrizes de forma interativa. Contudo, essas plataformas operam como ambientes interpretados genéricos, abstraindo a gestão explícita de memória e a estruturação algorítmica subjacente.
+
+Em contraste com ambientes interpretados de propósito geral, a aplicação desenvolvida neste projeto foca-se na execução compilada dedicada a um domínio restrito de números inteiros, impondo validação rigorosa na entrada de dados e navegação determinística por menus numéricos. Esta abordagem privilegia a previsibilidade do fluxo de execução e a transparência algorítmica exigida em contexto académico.
+
+\section{Conclusão}
+\label{sec:conclusao_cap2}
+A revisão efetuada confirma que a linguagem C, combinada com uma organização modular entre cabeçalhos e módulos de implementação, oferece os mecanismos adequados para construir aplicações de consola eficientes e determinísticas. Estes fundamentos orientam as decisões de engenharia detalhadas no capítulo seguinte.
+
+% ==============================================================================
+% CAPÍTULO 3: PLANEAMENTO
+% ==============================================================================
+\chapter{Planeamento}
+\label{cap:planeamento}
+
+\section{Introdução}
+Este capítulo estabelece a especificação técnica e as escolhas tecnológicas do projeto. A Secção~\ref{sec:eng_software} define os requisitos gerais, as Secções~\ref{sec:func_minimas} e~\ref{sec:func_elaboradas} detalham cada funcionalidade especificada, a Secção~\ref{sec:tecnologias} justifica as tecnologias adotadas e a Secção~\ref{sec:conclusao_cap3} sintetiza os aspetos principais do planeamento.
+
+\section{Engenharia de Software}
+\label{sec:eng_software}
+De acordo com a especificação da proposta \cite{enunciado_lp}, o sistema deve cumprir um conjunto de requisitos funcionais divididos entre funcionalidades mínimas e funcionalidades avançadas:
+\begin{itemize}
+    \item validar na inicialização a leitura de 12 números inteiros pertencentes ao intervalo fechado $[2, 26]$, rejeitando valores exteriores a esse domínio;
+    \item disponibilizar no menu básico sete operações principais: ordenação crescente dos valores simétricos (\texttt{ordenarEspelhar}), soma total dos elementos (\texttt{somarElementos}), cálculo do cosseno da segunda metade do vetor (\texttt{cosSegundaMetade}), geração de matriz de permutações circulares (\texttt{matrizPermutada12}), identificação do elemento mais próximo de 25 (\texttt{elementoMaisProximo25}), listagem de múltiplos de três (\texttt{elementosDivisiveis3}) e exibição de ajuda (\texttt{exibirMenuAjuda});
+    \item disponibilizar no menu avançado a combinação de vetores, a identificação de primos, o produto externo e a transposição da matriz resultante;
+    \item suportar o argumento \texttt{--help} na linha de comandos através da função \texttt{HelpMenu} e bloquear a execução de \texttt{matrizTransposta} enquanto \texttt{matrizProduto12} não tiver sido executada.
+\end{itemize}
+
+Como requisitos não funcionais, exige-se a modularização do código-fonte em ficheiros distintos, a compilação sem erros utilizando compiladores padrão de C e a apresentação clara dos resultados na consola. Nas secções seguintes detalha-se o comportamento algorítmico de cada funcionalidade.
+
+\section{Funcionalidades Mínimas}
+\label{sec:func_minimas}
+Nesta secção descrevem-se as seis operações base implementadas em \texttt{functions-team-9.c} (Anexo~\ref{anexo:final_funcoes}), correspondentes às opções \texttt{1} a \texttt{6} do menu inicial.
+
+\subsection{Ordenação Crescente dos Valores Simétricos}
+Na função \texttt{ordenarEspelhar} (Anexo~\ref{anexo:final_funcoes}), calcula-se inicialmente o simétrico de cada elemento (\texttt{-1 * original[i]}) num vetor auxiliar \texttt{simetrico[12]}, preservando o vetor original intacto. Posteriormente, ordena-se esse vetor por ordem crescente através do método da bolha (\textit{Bubble Sort}), conforme ilustrado na Listagem~\ref{lst:op1}.
+
+\begin{lstlisting}[caption={Ordenação crescente dos valores simétricos através do algoritmo Bubble Sort na função ordenarEspelhar.}, label={lst:op1}]
+    /* Percorre o vetor comparando elementos adjacentes */
+    for (i = 0; i < 12 - 1; i++)
+    {
+        for (int j = 0; j < 12 - i - 1; j++)
+        {
+            /* Troca os elementos se estiverem por ordem decrescente */
+            if (simetrico[j] > simetrico[j + 1])
+            {
+                int aux = simetrico[j];
+                simetrico[j] = simetrico[j + 1];
+                simetrico[j + 1] = aux;
+            }
+        }
+    }
+\end{lstlisting}
+
+O ciclo exterior executa 11 iterações e o ciclo interior permuta os valores vizinhos com recurso à variável auxiliar \texttt{aux} sempre que o elemento à esquerda supera o da direita. A condição \texttt{12 - i - 1} evita comparações redundantes na extremidade já ordenada do vetor, apresentando-se no final o resultado na consola.
+
+\subsection{Cálculo da Soma dos Elementos do Vetor}
+A função \texttt{somarElementos} percorre sequencialmente os 12 elementos do vetor inicial e acumula o seu valor total na variável \texttt{sum}, tal como apresentado na Listagem~\ref{lst:op2}.
+
+\begin{lstlisting}[caption={Acumulação da soma de todos os elementos do vetor na função somarElementos.}, label={lst:op2}]
+    int sum = 0;
+    /* Soma cada um dos 12 elementos do vetor original */
+    for (i = 0; i < 12; i++)
+    {
+        sum += original[i];
+    }
+    printf("Soma dos números inseridos: %d\n", sum);
+\end{lstlisting}
+
+A variável acumulador é inicializada a zero para impedir a presença de valores residuais em memória. A cada iteração, o operador composto \texttt{+=} adiciona o elemento corrente ao total antes de imprimir o resultado final.
+
+\subsection{Cálculo do Cosseno da Segunda Metade do Vetor}
+A função \texttt{cosSegundaMetade} (Anexo~\ref{anexo:final_funcoes}) calcula a função trigonométrica \texttt{cos} (com argumento em radianos) exclusivamente para os últimos seis números do vetor, correspondentes aos índices de seis a 11, conforme mostrado na Listagem~\ref{lst:op3}.
+
+\begin{lstlisting}[caption={Cálculo e apresentação do cosseno em radianos da segunda metade do vetor na função cosSegundaMetade.}, label={lst:op3}]
+    float coseno[6];
+    /* Calcula o cosseno para os índices 6 a 11 */
+    for (i = 6; i < 12; i++) 
+    {
+        coseno[i - 6] = cos(original[i]);
+    }
+    printf("Cosseno dos valores da segunda metade do vetor: ");
+    for (i = 0; i < 6; i++) 
+    {
+        printf("cos(%d) = %f, ", original[i + 6], coseno[i]);
+    }
+\end{lstlisting}
+
+Uma vez que o vetor \texttt{coseno} possui apenas seis posições (índices zero a cinco), utiliza-se o deslocamento \texttt{i - 6} durante o armazenamento. De seguida, apresenta-se cada valor original emparelhado com o respetivo cosseno calculado.
+
+\subsection{Construção de Matriz de Permutações Circulares}
+Na função \texttt{matrizPermutada12} (Anexo~\ref{anexo:final_funcoes}), optou-se por não alocar uma matriz bidimensional auxiliar em memória, imprimindo diretamente cada linha através do operador módulo (\texttt{\% 12}) para efetuar deslocamentos circulares, conforme descrito na Listagem~\ref{lst:op4}.
+
+\begin{lstlisting}[caption={Impressão de linhas geradas por deslocamento circular do vetor inicial na função matrizPermutada12.}, label={lst:op4}]
+    /* Gera as linhas aplicando deslocamento circular com módulo 12 */
+    for (k = 0, i = 0; i < 12; i++, k++)
+    {
+        for (int j = 0; j < 12; j++)
+        {
+            printf("%i, ", original[(j + k) % 12]);
+        }
+        printf("\n");
+    }
+\end{lstlisting}
+
+Quando o índice de deslocamento \texttt{k} vale zero, imprime-se o vetor na sua ordem original. A cada nova linha, o incremento de \texttt{k} combinado com a operação \texttt{\% 12} assegura o retorno ao início do vetor sempre que o índice ultrapassa 11, com 12 iterações no ciclo exterior.
+
+\subsection{Identificação do Valor Mais Próximo de 25}
+A função \texttt{elementoMaisProximo25} analisa os 12 elementos do vetor inicial com o objetivo de determinar qual o valor que apresenta menor distância face ao número 25, segundo a lógica exibida na Listagem~\ref{lst:op5}.
+
+\begin{lstlisting}[caption={Pesquisa do elemento do vetor mais próximo de 25 na função elementoMaisProximo25.}, label={lst:op5}]
+    int i;
+    int prox = 0;
+    int secprox = 0;
+    int distancia[12];
+    int menordistancia = 25;
+    for (i = 0; i < 12; i++)
+    {
+        // Calcula a distância absoluta de cada elemento a 25
+        if (original[i] <= 25)
+        {
+           distancia[i] = 25 - original[i];
+        }
+        else
+        {
+           distancia[i] = -1 * (25 - original[i]);
+        }
+
+        // Atualiza a menor distância encontrada
+        if (distancia[i] < menordistancia)
+        {
+            menordistancia = distancia[i];
+            prox = original[i];
+        }
+
+        // Guarda um segundo valor caso exista empate na distância mínima
+        if (distancia[i] == menordistancia && prox != original[i])
+        {
+            secprox = original[i];
+        }
+    }
+
+    if (prox == 25)
+    {
+        secprox  = 0;
+    }
+
+    if (secprox != 0)
+    {
+        printf("Os valores no vetor mais próximos de 25 são: %i e %i\n", prox, secprox);
+    }
+    else
+    {
+        printf("O valor no vetor mais próximo de 25 é: %i\n", prox);
+    }
+\end{lstlisting}
+
+A comparação usa a distância absoluta a 25. Quando 24 e 26 ocorrem sem que 25 esteja presente, a função mostra os dois valores empatados. Se encontrar 25, apresenta apenas esse valor.
+
+\subsection{Listagem dos Elementos Divisíveis por Três}
+Na função \texttt{elementosDivisiveis3} (Anexo~\ref{anexo:final_funcoes}), verificam-se os elementos cujo resto da divisão inteira por três é nulo (\texttt{\% 3 == 0}), recorrendo à variável de sinalização \texttt{algum} para detetar a existência de ocorrências, conforme ilustrado na Listagem~\ref{lst:op6}.
+
+\begin{lstlisting}[caption={Filtragem e impressão dos números divisíveis por três na função elementosDivisiveis3.}, label={lst:op6}]
+    int algum = 0;
+    /* Testa a divisibilidade por 3 para cada elemento */
+    for (i = 0; i < 12; i++)
+    {   
+        if (original[i] % 3 == 0)
+        {
+            algum = 1;
+            printf("%i, ", original[i]);
+        }
+    }
+    if (algum != 1)
+    {
+        printf("Nenhum!");
+    }
+\end{lstlisting}
+
+Sempre que um elemento satisfaz a condição de divisibilidade, a variável \texttt{algum} assume o valor um e o número é apresentado na consola. Caso nenhum elemento seja múltiplo de três no final do ciclo, exibe-se uma mensagem informativa ao utilizador.
+
+\section{Versão Mais Elaborada}
+\label{sec:func_elaboradas}
+O módulo \texttt{functions-team-9.c} (Anexo~\ref{anexo:final_funcoes}) reúne as quatro operações avançadas e as duas funções de ajuda.
+
+\subsection{Combinação de Metades de Dois Vetores}
+A função \texttt{novaSegundaMetade} começa por solicitar a leitura validada de 12 novos inteiros no intervalo $[2, 26]$ para o vetor \texttt{Novo[12]}. Em seguida, constrói um vetor resultante \texttt{comb[12]} juntando as duas metades, conforme mostrado na Listagem~\ref{lst:op21}.
+
+\begin{lstlisting}[caption={Combinação da primeira metade do vetor inicial com a segunda metade do novo vetor na função novaSegundaMetade.}, label={lst:op21}]
+    int comb[12];
+    /* Copia os 6 primeiros elementos do original e os 6 últimos do novo */
+    for (i = 0; i < 6; i++)
+    {
+        comb[i] = original[i];
+        comb[i + 6] = Novo[i + 6];
+    }
+\end{lstlisting}
+
+Ao longo de seis iterações, copiam-se os primeiros seis elementos de \texttt{original} para as posições iniciais de \texttt{comb} e os últimos seis elementos de \texttt{Novo} para a segunda metade, imprimindo-se o vetor combinado no final.
+
+\subsection{Identificação de Números Primos no Vetor Inicial}
+Dado que os valores de entrada pertencem ao intervalo $[2, 26]$, qualquer número composto nesse domínio admite pelo menos um divisor menor ou igual a $\sqrt{26}$ (isto é, até cinco). Assim, a função \texttt{elementosPrimos} (Anexo~\ref{anexo:final_funcoes}) testa apenas divisões pelos inteiros de dois a cinco, conforme apresentado na Listagem~\ref{lst:op22_loop}.
+
+\begin{lstlisting}[caption={Ciclo de contagem de divisores entre dois e cinco para deteção de primalidade na função elementosPrimos.}, label={lst:op22_loop}]
+    /* Testa divisibilidade pelos candidatos de 2 a 5 */
+    for (int j = 2; j <= 5; j++)
+    {
+        if (original[i] == j)
+            igual = 1;
+        else if (original[i] % j != 0)
+            primo = primo + 1;
+    }
+\end{lstlisting}
+
+Quando o elemento avaliado coincide com um dos divisores testados, ativa-se a variável \texttt{igual = 1}; nos restantes casos, cada divisão não exata incrementa o contador \texttt{primo}. A decisão final sobre a primalidade baseia-se nas condições exibidas na Listagem~\ref{lst:op22_cond}.
+
+\begin{lstlisting}[caption={Validação final das condições de primalidade após o ciclo de divisões na função elementosPrimos.}, label={lst:op22_cond}]
+    /* Números maiores que 5 exigem 4 falhas de divisão; menores exigem 3 */
+    if (igual == 0 && primo == 4)
+    {
+        printf("%i, ", original[i]);
+    }
+    else if (igual == 1 && primo == 3)
+    {
+        printf("%i, ", original[i]);
+    }
+\end{lstlisting}
+
+Os números superiores a cinco (\texttt{igual == 0}) têm de falhar nos quatro divisores (\texttt{primo == 4}) para serem classificados como primos, enquanto os valores entre dois e cinco (\texttt{igual == 1}) exigem três falhas (\texttt{primo == 3}), validando dois, três e cinco e excluindo o quatro.
+
+\subsection{Produto Vetorial Gerador de Matriz \texorpdfstring{$12 \times 12$}{12x12}}
+A matriz global \texttt{matrizG} guarda o resultado de \texttt{matrizProduto12}. Depois de ler \texttt{Novo[12]}, a função calcula o produto externo conforme a Listagem~\ref{lst:op23}.
+
+\begin{lstlisting}[caption={Cálculo do produto entre os dois vetores e armazenamento na matriz global na função matrizProduto12.}, label={lst:op23}]
+    /* Calcula cada entrada (i, j) como o produto original[i] * Novo[j] */
+    for (i = 0; i < 12; i++)
+    {
+        for (int j = 0; j < 12; j++)
+        {
+            matriz[i][j] = original[i] * Novo[j];
+            matrizG[i][j] = matriz[i][j];
+            printf("%i, ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+\end{lstlisting}
+
+Cada célula $(i, j)$ recebe o produto \texttt{original[i] * Novo[j]}, sendo simultaneamente copiada para \texttt{matrizG} e impressa na consola em formato matricial.
+
+\subsection{Cálculo da Matriz Transposta}
+A função \texttt{matrizTransposta} (Anexo~\ref{anexo:final_funcoes}) declara a matriz local \texttt{matrizT[12][12]} e preenche-a permutando os índices de linha e coluna da matriz global \texttt{matrizG}, conforme ilustrado na Listagem~\ref{lst:op24}.
+
+\begin{lstlisting}[caption={Transposição da matriz armazenada globalmente na função matrizTransposta.}, label={lst:op24}]
+    /* Permuta índices de linha e coluna para obter a matriz transposta */
+    for (i = 0; i < 12; i++)
+    {
+        for (int j = 0; j < 12; j++)
+        {
+            matrizT[i][j] = matrizG[j][i];
+            printf("%i, ", matrizT[i][j]);
+        }
+        printf("\n");
+    }
+\end{lstlisting}
+
+A atribuição \texttt{matrizT[i][j] = matrizG[j][i]} transfere o elemento da linha \texttt{j} e coluna \texttt{i} para a posição simétrica $(i, j)$, apresentando de seguida a matriz transposta no ecrã.
+
+\subsection{Página de Ajuda Interna no Menu}
+A função \texttt{exibirMenuAjuda} (Anexo~\ref{anexo:final_funcoes}) apresenta um guia resumido diretamente na consola quando selecionada a opção \texttt{7} no menu básico, sintetizando três aspetos essenciais:
+\begin{itemize}
+    \item os modos de invocação do executável na linha de comandos (\texttt{./trabalho} ou \texttt{./trabalho -{}-help});
+    \item a descrição resumida das funcionalidades disponíveis no menu básico (opções \texttt{0} a \texttt{7} e \texttt{10});
+    \item a descrição das operações do menu avançado (opções \texttt{0} a \texttt{4}), destacando a dependência prévia da opção \texttt{3} para o cálculo da transposta.
+\end{itemize}
+
+\subsection{Ajuda via Linha de Comandos}
+A função \texttt{HelpMenu} (Anexo~\ref{anexo:final_funcoes}) apresenta o manual detalhado quando \texttt{main} recebe o argumento \texttt{--help}. Para além de documentar todos os menus, especifica a restrição de domínio $[2, 26]$, o retorno aos menus através da tecla \texttt{0} e a necessidade da opção \texttt{-lm} na compilação.
+
+\section{Tecnologias Importantes}
+\label{sec:tecnologias}
+Para a concretização do projeto selecionaram-se tecnologias padrão do ecossistema de desenvolvimento em sistemas tipo Unix:
+\begin{itemize}
+    \item \textbf{Linguagem C (ANSI C):} escolhida pela exigência curricular e pelo controlo direto sobre estruturas matriciais estáticas e passagem de \textit{arrays} entre funções \cite{kr1988};
+    \item \textbf{Compilador GCC e \textit{Makefile}:} empregues para automatizar a compilação separada de ficheiros objeto (\texttt{.o}) e a ligação com a biblioteca matemática (\texttt{-lm}), conforme configurado no \texttt{makefile} do Anexo~\ref{anexo:final_makefile};
+    \item \textbf{Git e LaTeX:} utilizados para controlo de versões colaborativo e produção tipográfica do relatório técnico.
+\end{itemize}
+
+Nos ficheiros \texttt{main-team-9.c} e \texttt{functions-team-9.c} incluíram-se as bibliotecas padrão de C e o cabeçalho modular do projeto, conforme apresentado na Listagem~\ref{lst:includes}.
+
+\begin{lstlisting}[caption={Diretivas de inclusão das bibliotecas padrão de C e do ficheiro de cabeçalho do projeto.}, label={lst:includes}]
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include "functions-team-9.h"
+#include <string.h>
+\end{lstlisting}
+
+Cada biblioteca incluída desempenha uma função específica na arquitetura do programa:
+\begin{itemize}
+    \item \texttt{<stdio.h>}: disponibiliza as funções \texttt{printf} e \texttt{scanf} para comunicação formatada na consola;
+    \item \texttt{<stdlib.h>}: fornece utilitários gerais da biblioteca padrão de C;
+    \item \texttt{<math.h>}: disponibiliza a função \texttt{cos} para o cálculo de cossenos em radianos, exigindo a ligação \texttt{-lm};
+    \item \texttt{<string.h>}: permite comparar argumentos da linha de comandos em \texttt{main-team-9.c} através da função \texttt{strcmp};
+    \item \texttt{functions-team-9.h}: reúne as declarações das funções usadas pelo programa principal (Anexo~\ref{anexo:final_cabecalho}).
+\end{itemize}
+
+\section{Conclusão}
+\label{sec:conclusao_cap3}
+A definição clara dos requisitos funcionais, o desenho detalhado de cada operação algorítmica e a escolha de bibliotecas padrão permitiram estruturar o desenvolvimento de forma organizada. Com o planeamento concluído, descreve-se no capítulo seguinte a concretização técnica da solução.
+
+% ==============================================================================
+% CAPÍTULO 4: EXECUÇÃO E DESENVOLVIMENTO
+% ==============================================================================
+\chapter{Execução e Desenvolvimento}
+\label{cap:execucao}
+
+\section{Introdução}
+Este capítulo documenta a concretização técnica da aplicação. A Secção~\ref{sec:dependencias} enumera as dependências necessárias, a Secção~\ref{sec:implementacao} explica a arquitetura modular geral, a Secção~\ref{sec:programa_final} detalha a estrutura de controlo da função principal, a Secção~\ref{sec:instalacao} descreve os passos de compilação e execução, e a Secção~\ref{sec:conclusao_cap4} encerra o capítulo.
+
+\section{Dependências}
+\label{sec:dependencias}
+A compilação e execução do programa requerem apenas um compilador compatível com a norma C99 ou superior (como \texttt{gcc} ou \texttt{cc}), a biblioteca matemática padrão do sistema (\texttt{libm}) e um ambiente de terminal (\textit{shell}) para interação textual. Não existem dependências de bibliotecas externas de terceiros.
+
+\section{Detalhes de Implementação}
+\label{sec:implementacao}
+A arquitetura da versão final encontra-se distribuída por três ficheiros principais, cujas listagens integrais constam no Anexo~\ref{anexo:versao_final}:
+\begin{itemize}
+    \item \textbf{Interface (\texttt{functions-team-9.h}, Anexo~\ref{anexo:final_cabecalho}):} declara os protótipos das 12 funções operacionais e de ajuda;
+    \item \textbf{Implementação (\texttt{functions-team-9.c}, Anexo~\ref{anexo:final_funcoes}):} concentra a lógica de cálculo numérico e matricial, incluindo a declaração da matriz partilhada \texttt{matrizG[12][12]} utilizada para transferir o resultado de \texttt{matrizProduto12} para \texttt{matrizTransposta};
+    \item \textbf{Controlo Principal (\texttt{main-team-9.c}, Anexo~\ref{anexo:final_main}):} trata os argumentos \texttt{argc} e \texttt{argv}, valida a leitura inicial do vetor \texttt{Nr[12]} e gere a máquina de estados entre o menu básico (\texttt{estado = 0}) e o menu avançado (\texttt{estado = 1}).
+\end{itemize}
+
+Para garantir a integridade dos dados na opção quatro do menu avançado, implementou-se a variável de controlo \texttt{foi}, inicializada a zero. Ao selecionar a opção que chama \texttt{matrizProduto12}, essa variável assume o valor um, desbloqueando o acesso à função \texttt{matrizTransposta} e impedindo o cálculo da transposta sobre memória não inicializada.
+
+\section{Programa Final}
+\label{sec:programa_final}
+O ficheiro \texttt{main-team-9.c} (Anexo~\ref{anexo:final_main}) centraliza o fluxo de execução dentro da função \texttt{main}, articulando a leitura de argumentos, a validação de entradas e a navegação entre menus.
+
+\subsection{Tratamento de Argumentos da Linha de Comandos}
+Através da assinatura \texttt{int main(int argc, char *argv[])}, o programa inspeciona os parâmetros recebidos aquando da invocação no terminal, conforme demonstrado na Listagem~\ref{lst:main_args}.
+
+\begin{lstlisting}[caption={Processamento do argumento de ajuda na linha de comandos na função main.}, label={lst:main_args}]
+    // Verifica se foi passado o argumento --help na linha de comandos
+    if (argc == 2)
+    {
+        for (int i = 0; i < argc; i++)
+        {
+            if (strcmp(argv[1], "--help") == 0)
+            {
+                HelpMenu();
+                return 0;
+            }
+        return 1;
+        }
+    }
+\end{lstlisting}
+
+Quando recebe um argumento adicional, o programa compara \texttt{argv[1]} com \texttt{--help}. Se forem iguais, mostra a ajuda e termina com o código \texttt{0} sem pedir o vetor. Para outro argumento, devolve \texttt{1}.
+
+\subsection{Leitura e Validação do Vetor Inicial}
+Quando o programa é executado sem argumentos adicionais (\texttt{argc == 1}), solicita-se a introdução de 12 números inteiros para preencher o vetor \texttt{Nr[12]}, aplicando a validação apresentada na Listagem~\ref{lst:main_input}.
+
+\begin{lstlisting}[caption={Leitura e validação do intervalo fechado [2, 26] para os 12 elementos iniciais.}, label={lst:main_input}]
+    for (i = 0; i < 12; i++)
+    {
+     int leitura;
+     do
+     {
+         leitura = scanf("%i", &Nr[i]);
+
+         if (leitura != 1)
+         {
+             printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
+             return 1;
+         }
+     }while(Nr[i] < 2 || Nr[i] > 26);
+    }
+\end{lstlisting}
+
+Se \texttt{scanf} devolver \texttt{1}, foi lido um inteiro. Se esse inteiro estiver fora de $[2, 26]$, o ciclo repete a leitura para a mesma posição. Quando a leitura falha, o programa apresenta uma mensagem e termina com código \texttt{1}.
+
+\subsection{Menu Básico e Controlo de Fluxo}
+Utiliza-se a variável \texttt{estado} para alternar entre o menu básico (\texttt{estado == 0}) e o menu avançado (\texttt{estado == 1}). No menu básico, identificado pela etiqueta \texttt{menu1:}, a leitura da opção escolhida é filtrada segundo a Listagem~\ref{lst:main_menu1}.
+
+\begin{lstlisting}[caption={Validação das opções permitidas no menu básico em main-team-9.c.}, label={lst:main_menu1}]
+    do
+    {
+
+       int  leitura = scanf("%i", &func);
+
+    if (leitura != 1)
+    {
+        printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
+        return 1;
+    }
+        printf("Digita o número da funcionalidade que desejas utilizar: ");
+
+    }while (func != 10 && (func < 0 || func > 7));
+\end{lstlisting}
+
+De seguida, uma estrutura condicional \texttt{if / else if} encaminha a execução para a função correspondente (uma das seis operações básicas ou \texttt{exibirMenuAjuda}), termina o programa caso seja selecionada a opção \texttt{0}, ou altera o estado para \texttt{estado = 1} perante a opção \texttt{10}. Após cada operação (\texttt{func != 10}), o sistema aguarda a introdução de \texttt{0} antes de redesenhar o menu.
+
+\subsection{Menu Avançado e Validação de Pré-Requisitos}
+No menu avançado (\texttt{estado == 1}, associado à etiqueta \texttt{menu2:}), a seleção de \texttt{0} repõe \texttt{estado = 0} e regressa a \texttt{menu1:}, enquanto as opções \texttt{1}, \texttt{2} e \texttt{3} invocam \texttt{novaSegundaMetade}, \texttt{elementosPrimos} e \texttt{matrizProduto12}. Na opção \texttt{4}, verifica-se a variável \texttt{foi} antes de permitir o cálculo da transposta, tal como ilustrado na Listagem~\ref{lst:main_menu2}.
+
+\begin{lstlisting}[caption={Controlo de pré-requisito que impede a execução de matrizTransposta antes de matrizProduto12.}, label={lst:main_menu2}]
+    else if (func == 4)
+    {
+        // Garante que a função 3 avançada já foi executada antes de calcular a transposta
+        if (foi != 1)
+        {
+            printf("Para utilizar esta função tem primeiro que utilizar a função 3 avançada!\n");
+            int percebeste = 1;
+            do
+            {
+                printf("Percebeste?\n Então digita 0 para continuar: ");
+                int leitura = scanf("%i", &percebeste);
+                if (leitura != 1)
+                {
+                    printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
+                    return 1;
+                }
+            }while(percebeste != 0);
+            goto menu2;
+        }
+        // Função 4 avançada
+        matrizTransposta();
+    }
+\end{lstlisting}
+
+Se a variável \texttt{foi} ainda não possuir o valor um, o programa exibe um aviso explicativo, solicita confirmação através da tecla \texttt{0} e retorna à etiqueta \texttt{menu2:} sem invocar \texttt{matrizTransposta()}.
+
+\subsection{Evolução desde o Protótipo Inicial}
+A comparação entre o protótipo inicial (\texttt{main-team-9.c} e \texttt{functions-team-9.c}, no Anexo~\ref{anexo:prototipo}) e a versão final evidencia duas correções estruturais relevantes:
+\begin{itemize}
+    \item na função \texttt{cosenos} do protótipo, o ciclo excedia o limite do vetor (\texttt{i <= tamanho}) e a função \texttt{main} utilizava um ponteiro não inicializado (\texttt{double *v\_coseno}), problema resolvido na versão final através do vetor local \texttt{float coseno[6]} em \texttt{cosSegundaMetade};
+    \item a rotina inicial ordenava diretamente os elementos originais, ao passo que a função \texttt{ordenarEspelhar} passou a calcular e ordenar os valores simétricos num vetor auxiliar separado, preservando os dados lidos inicialmente.
+\end{itemize}
+
+\section{Procedimento de Instalação}
+\label{sec:instalacao}
+Para compilar o projeto a partir da linha de comandos na diretoria do código-fonte, deve executar-se a instrução de compilação com ligação explícita à biblioteca matemática:
+\begin{verbatim}
+gcc -Wall -Wextra main-team-9.c functions-team-9.c -o trabalho -lm
+\end{verbatim}
+
+A compilação também pode ser feita com \texttt{make}, usando o ficheiro do Anexo~\ref{anexo:final_makefile}. Para iniciar o modo interativo, executa-se \texttt{./trabalho}. A opção 7 abre a ajuda no menu. O comando \texttt{./trabalho --help} apresenta a ajuda detalhada sem iniciar o modo interativo.
+
+\section{Conclusão}
+\label{sec:conclusao_cap4}
+A implementação concretizou todos os módulos planeados, assegurando a separação entre a interface de consola e o processamento numérico. O comportamento da aplicação foi posteriormente submetido ao plano de validação apresentado no capítulo seguinte.
+
+% ==============================================================================
+% CAPÍTULO 5: TESTES E VALIDAÇÃO
+% ==============================================================================
+\chapter{Testes e Validação}
+\label{cap:testes}
+
+\section{Introdução}
+Este capítulo apresenta o processo de verificação experimental da aplicação. A Secção~\ref{sec:especificacao_testes} define os cenários de teste concebidos, a Secção~\ref{sec:execucao_testes} regista os resultados obtidos, a Secção~\ref{sec:analise_testes} discute as anomalias identificadas durante a validação e a Secção~\ref{sec:conclusao_cap5} apresenta a conclusão do capítulo.
+
+\section{Especificação dos Testes}
+\label{sec:especificacao_testes}
+Definiram-se cinco casos de teste funcionais destinados a verificar os limites de domínio, o tratamento de argumentos da linha de comandos, o bloqueio de estados inválidos e a exatidão das operações algébricas e matriciais. Cada teste especifica uma entrada controlada e um critério objetivo de aceitação.
+
+\section{Execução dos Testes}
+\label{sec:execucao_testes}
+Os testes foram executados em ambiente de consola após compilação com \texttt{gcc}. A Tabela~\ref{tab:resultados_testes} resume os cenários avaliados e os respetivos estados de verificação.
+
+\begin{table}[h!]
+\centering
+\caption{Resultados da execução dos casos de teste funcionais sobre a versão final da aplicação.}
+\label{tab:resultados_testes}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.2cm}c@{}}
+\toprule
+\textbf{Caso de Teste} & \textbf{Entrada / Ação} & \textbf{Resultado Observado} & \textbf{Estado} \\ \midrule
+Ajuda na linha de comandos & Executar \texttt{./trabalho --help} & Apresentação da ajuda sem pedir o vetor inicial. & Passou \\ \midrule
+Validação de domínio & Inserir \texttt{0}, \texttt{1}, \texttt{-4} ou \texttt{27} na leitura inicial & Rejeição dos valores inválidos até introdução de inteiros em $[2, 26]$. & Passou \\ \midrule
+Ordenação de simétricos (\texttt{ordenarEspelhar}) & Vetor válido de 12 elementos em $[2, 26]$ & Apresentação dos valores $-x$ ordenados por ordem crescente. & Passou \\ \midrule
+Proteção da transposição & Selecionar opção \texttt{4} avançada antes da opção \texttt{3} & Bloqueio da operação com aviso ao utilizador e retorno ao menu. & Passou \\ \midrule
+Produto e transposta & Executar opção \texttt{3} seguida da opção \texttt{4} & Geração da matriz produto $12 \times 12$ e da respetiva transposta. & Passou \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Análise dos Resultados e Aprimoramento}
+\label{sec:analise_testes}
+A versão atual imprime 12 linhas de permutações circulares, usa a distância absoluta para procurar os valores mais próximos de 25 e apresenta a ajuda ao receber \texttt{--help}. Durante a leitura dos vetores, os valores inteiros fora do intervalo são rejeitados e a leitura é repetida. Quando a conversão falha, o programa apresenta uma mensagem e termina.
+
+\section{Conclusão}
+\label{sec:conclusao_cap5}
+A validação experimental demonstrou que a aplicação responde adequadamente aos cenários previstos de utilização e tratamento de erros. As limitações pontuais identificadas nesta análise servem de base direta para as propostas de evolução descritas no capítulo seguinte.
+
+% ==============================================================================
+% CAPÍTULO 6: CONCLUSÕES E TRABALHO FUTURO
+% ==============================================================================
+\chapter{Conclusões e Trabalho Futuro}
+\label{cap:conclusao}
+
+\section{Conclusões Principais}
+O desenvolvimento deste projeto permitiu implementar as operações sobre vetores e matrizes descritas na proposta \texttt{329AF1} \cite{enunciado_lp}, culminando numa aplicação modular funcional em linguagem C que executa operações numéricas e matriciais com validação de entrada e interface interativa. A comparação entre o protótipo inicial (Anexo~\ref{anexo:prototipo}) e a versão final (Anexo~\ref{anexo:versao_final}) evidencia uma evolução clara na organização do código e na robustez do controlo de fluxo.
+
+Em termos formativos, o trabalho consolidou competências essenciais de Engenharia Informática, nomeadamente a manipulação de estruturas bidimensionais, a passagem de parâmetros entre unidades de compilação, o tratamento de argumentos da linha de comandos e a aplicação de normas formais de documentação técnica.
+
+\section{Trabalho Futuro}
+Ficam para trabalho futuro as seguintes melhorias:
+\begin{enumerate}
+    \item \textbf{Refatoração do controlo de fluxo e estado:} substituir as instruções \texttt{goto menu1} e \texttt{goto menu2} em \texttt{main-team-9.c} por ciclos estruturados e funções dedicadas para cada menu, eliminando igualmente a matriz global \texttt{matrizG[12][12]} através da passagem de parâmetros por referência;
+    \item \textbf{Recuperação de entradas inválidas:} permitir uma nova tentativa no mesmo ponto quando o utilizador digita texto em vez de um inteiro;
+    \item \textbf{Alocação dinâmica de memória:} generalizar a aplicação para suportar vetores e matrizes de dimensão arbitrária $N$ definida pelo utilizador em tempo de execução, recorrendo às funções \texttt{malloc} e \texttt{free} da biblioteca \texttt{stdlib.h}.
+\end{enumerate}
+
+% ==============================================================================
+% BIBLIOGRAFIA
+% ==============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{kr1988}
+B. W. Kernighan e D. M. Ritchie, \textit{The C Programming Language}, 2.\textsuperscript{a} ed. Englewood Cliffs, NJ, EUA: Prentice Hall, 1988.
+
+\bibitem{iso_c}
+ISO/IEC, \textit{ISO/IEC 9899:2018 --- Information technology --- Programming languages --- C}. Genebra, Suíça: International Organization for Standardization, 2018.
+
+\bibitem{enunciado_lp}
+Docentes de Laboratórios de Programação, \textit{Enunciado do Trabalho Prático --- Proposta 329AF1}. Covilhã, Portugal: Departamento de Informática, Universidade da Beira Interior, 2026.
+
+\end{thebibliography}
+
+% ==============================================================================
+% BACKMATTER / ANEXOS
+% ==============================================================================
+\input{anexos}
+
+\end{document}

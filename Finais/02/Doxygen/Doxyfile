@@ -1,0 +1,17 @@
+PROJECT_NAME           = "LP 329AF1 - Grupo 9"
+PROJECT_BRIEF          = "Operações com vetores e matrizes em C"
+OUTPUT_DIRECTORY       = .
+INPUT                  = README.md ../C/main-team-9.c ../C/functions-team-9.c ../C/functions-team-9.h
+FILE_PATTERNS          = *.c *.h *.md
+RECURSIVE              = NO
+EXTRACT_ALL            = NO
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+FULL_PATH_NAMES        = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
+OUTPUT_LANGUAGE        = Portuguese
+USE_MDFILE_AS_MAINPAGE = README.md
