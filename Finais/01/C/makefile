@@ -1,19 +1,33 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -g
-LDFLAGS = -lm
+CFLAGS ?= -std=c17 -Wall -Wextra -Wpedantic
+LDLIBS += -lm
 
+ifeq ($(OS),Windows_NT)
+TARGET = trabalho.exe
+REMOVER = cmd /C del /Q
+else
 TARGET = trabalho
-SRCS = main-team-9.c functions-team-9.c
-OBJS = $(SRCS:.c=.o)
-HDRS = functions-team-9.h
+REMOVER = $(RM)
+endif
+
+OBJECTS = main-team-9.o functions-team-9.o
+
+.PHONY: all run clean
 
 all: $(TARGET)
 
-$(TARGET): $(OBJS)
-	$(CC) $(OBJS) -o $(TARGET) $(LDFLAGS)
+$(TARGET): $(OBJECTS)
+	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
-%.o: %.c $(HDRS)
-	$(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c functions-team-9.h
+	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+run: $(TARGET)
+	./$(TARGET)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+ifeq ($(OS),Windows_NT)
+	$(if $(wildcard $(OBJECTS) $(TARGET)),@$(REMOVER) $(wildcard $(OBJECTS) $(TARGET)),@echo Nenhum ficheiro para remover.)
+else
+	$(REMOVER) $(OBJECTS) $(TARGET)
+endif
