@@ -1,47 +1,32 @@
-# Laboratórios de Programação · Grupo 9 · 329AF1
+# Laboratórios de Programação · Grupo 9 · Proposta 329AF1
 
-O programa lê 12 inteiros entre 2 e 26 e apresenta um menu de cálculos sobre o vetor. O menu básico inclui soma, cossenos, ordenação dos simétricos, permutações e filtros. O avançado acrescenta combinação de vetores, primalidade, produto externo e transposição.
+Este repositório separa a versão do programa usada pelo grupo, os materiais de revisão em `IA/` e os ficheiros anteriores. A entrega oficial é feita no Moodle, não pelo GitHub.
 
-## Onde está cada ficheiro
+## Onde está cada coisa
 
-| Pasta | Conteúdo |
-| --- | --- |
-| [originais/c](originais/c) | Cópia de referência do código anterior à revisão. A versão de trabalho está na raiz do repositório. |
-| [originais/prototipo](originais/prototipo) | Código anterior e o `makefile` original. Está separado da versão com os menus completos. |
-| [originais/enunciado](originais/enunciado) | PDF da proposta do grupo. |
-| [originais/html](originais/html/index.html) | HTML fornecido pelo grupo, para abrir diretamente no navegador. |
-| [originais/relatorio](originais/relatorio/oficial.pdf) | PDF do relatório e [fonte LaTeX original](originais/relatorio/oficial.tex). As duas imagens necessárias à capa foram recuperadas do PDF e guardadas com os nomes que o fonte espera. |
-| [estudo](estudo) | Guia de entrega, comentários de leitura do C e slides editáveis de ensaio. |
+| Pasta | Conteúdo | Uso |
+| --- | --- | --- |
+| [`projeto/code/`](projeto/code/) | `main-team-9.c`, `functions-team-9.c`, `functions-team-9.h` e `makefile` da versão atual do grupo | Compilar e demonstrar o programa. |
+| [`IA/code/`](IA/code/) | Cópia documentada da versão atual | Rever os comentários e comparar com o código do grupo. |
+| [`IA/docs/`](IA/docs/) | Configuração Doxygen e [HTML gerado](IA/docs/html/index.html) a partir de `IA/code/` | Consultar a documentação das funções. |
+| [`IA/relatorio/`](IA/relatorio/) | Fonte LaTeX revisto | Compilar e verificar o PDF antes da entrega. |
+| [`IA/estudo/`](IA/estudo/) | Guias e slides de ensaio produzidos durante a revisão | Estudo histórico; alguns apontamentos referem-se à versão de 1 de dezembro. |
+| [`originais/`](originais/) | Enunciado, protótipo, código, relatório e HTML recebidos; inclui a antiga versão da raiz e o HTML gerado anteriormente | Arquivo para comparação. |
 
-Os sete ficheiros de código e compilação são cópias byte a byte da [revisão e23a958 no GitHub](https://github.com/DuperKnight/LP-329AF1-TP1/tree/e23a9586ef9547313e6fa44116be7b6a50739967). Os dois PDFs e o HTML são cópias dos ficheiros descarregados. Os comentários adicionais estão em [Código explicado](estudo/Codigo_explicado.md).
+## Compilar o programa do grupo
 
-## Compilar e executar
-
-A versão de trabalho está em [main-team-9.c](main-team-9.c), [functions-team-9.c](functions-team-9.c) e [functions-team-9.h](functions-team-9.h). Na raiz do projeto, com GNU Make e um compilador C:
+Entra em `projeto/code/` e executa:
 
 ```sh
-make
+make CC=gcc
 make run
+make clean
 ```
 
-Em Linux, executa `./trabalho --help` para consultar as opções. Em Windows, o executável chama-se `trabalho.exe`. No PowerShell com GCC, também podes compilar e executar diretamente:
+Em PowerShell, o executável chama-se `trabalho.exe`. Para consultar a ajuda sem iniciar o menu, executa `./trabalho.exe --help` dentro da mesma pasta. Os 12 números iniciais podem ser separados por espaços ou por mudanças de linha.
 
-```powershell
-gcc -std=c17 -Wall -Wextra -Wpedantic main-team-9.c functions-team-9.c -lm -o trabalho.exe
-.\trabalho.exe --help
-.\trabalho.exe
-```
+## Estado da entrega
 
-O alvo `make clean` elimina os objetos e o executável. Para conferir as correções, usa um vetor que contenha 25 e 26. A opção 4 deve mostrar 12 linhas e a opção 5 deve devolver 25. Em caso de empate na distância a 25, o programa conserva o primeiro valor encontrado. Os números podem ser separados por espaços ou mudanças de linha.
+O código do grupo e a documentação Doxygen gerada podem ser consultados nas pastas indicadas. O relatório atualizado em `IA/relatorio/` está em formato `.tex`; confirma a compilação, o conteúdo e o PDF antes de submeter. Os ficheiros em `originais/` são apenas referência histórica.
 
-## Entrega
-
-O grupo precisa de enviar **um ZIP** no Moodle com o programa C nos nomes oficiais, um `makefile` que compile esse programa, o HTML de documentação gerado a partir dos comentários e o relatório em PDF. Prazo de referência **13/12/2026 às 23h55**, conforme a calendarização da UC. A tarefa mostra 23h59. A apresentação e a defesa, até 10 minutos cada, decorrem na semana de 14/12. [Instruções do docente](https://di.ubi.pt/~tsimoes/resources/14361/tw/) · [Submissão no Moodle](https://moodle.ubi.pt/mod/assign/view.php?id=440242)
-
-Os materiais em [estudo](estudo) registam a análise da versão original. A documentação HTML gerada e o PDF atualizado serão preparados a partir desta versão do código.
-
-## Recompilar o relatório
-
-Abre `oficial.tex` numa distribuição LaTeX que tenha os pacotes declarados no preâmbulo ou importa o fonte e as duas imagens para o Overleaf. Com pdfLaTeX, executa `pdflatex oficial.tex` duas vezes na pasta do relatório para atualizar o índice e as referências. O PDF incluído é a versão fornecida pelo grupo. A recompilação local ficou por verificar porque os pacotes LaTeX necessários não estavam disponíveis.
-
-
+Segundo a calendarização da UC, o prazo de entrega do trabalho de grupo é **13/12/2026 às 23h55**, através do ponto de submissão no [Moodle](https://moodle.ubi.pt/course/view.php?id=28474). A defesa decorre na semana de 14/12/2026. Confirma no enunciado e na página da UC os elementos do ZIP antes de o enviar.
