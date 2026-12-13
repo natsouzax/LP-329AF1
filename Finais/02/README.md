@@ -4,9 +4,9 @@
 
 [Repositório do projeto no GitHub](https://github.com/natsouzax/LP-329AF1)
 
-[Versão entregue — Grupo 9](https://github.com/natsouzax/LP-329AF1/Finais/02)
+[Versão entregue — Grupo 9](https://github.com/natsouzax/LP-329AF1/tree/main/Finais/02)
 
-[Versão protótipo — Grupo 9](https://github.com/natsouzax/LP-329AF1/originais)
+[Versão protótipo — Grupo 9](https://github.com/natsouzax/LP-329AF1/tree/main/originais/c)
 
 O programa lê **12 inteiros entre 2 e 26**, valida a entrada e usa o vetor para calcular estatísticas, aplicar filtros e construir matrizes.
 
@@ -27,7 +27,7 @@ Executa o programa com o comando da tabela abaixo. Introduz os inteiros separado
 | --- | --- | --- |
 | Executar diretamente | `./trabalho` | `.\trabalho.exe` |
 | Consultar a ajuda no terminal | `./trabalho --help` | `.\trabalho.exe --help` |
-| Remover os ficheiros da compilação | `make clean` | `make clean` |
+| Remover os ficheiros da compilação | `make clean` | `make clean`, se `rm` estiver disponível |
 
 ## Como funcionam os menus
 
@@ -68,7 +68,7 @@ No menu básico, a opção `2` mostra a soma **150** e a opção `5` indica **25
 | [`functions-team-9.c`](C/functions-team-9.c) e [`functions-team-9.h`](C/functions-team-9.h) | Implementação e interface das operações |
 | [`makefile`](C/makefile) | Compilação com GCC, ligação com `-lm` e alvo `clean` |
 | [`Doxygen/html/index.html`](Doxygen/html/index.html) | Documentação gerada a partir dos comentários do código. Abre o ficheiro num navegador. |
-| [`oficial.pdf`](Relatorio/oficial.pdf) e [`main.tex`](Relatorio/main.tex) | Relatório técnico e fonte LaTeX. O anexo contém os ficheiros de `C/` e está separado em `anexos.tex`. |
+| [`oficial.pdf`](Relatorio/oficial.pdf) e [`main.tex`](Relatorio/main.tex) | Relatório técnico e fonte LaTeX. Os anexos estão em [`anexos.tex`](Relatorio/anexos.tex). O Anexo A lê os ficheiros de `C/` e o Anexo B reproduz o código histórico de `originais/c`. |
 
 ## Regenerar a documentação e o relatório
 
@@ -85,3 +85,9 @@ tectonic main.tex
 ```
 
 Com pdfLaTeX, executa `pdflatex main.tex` duas vezes em `Relatorio/` para atualizar o índice e as referências.
+
+Para atualizar o ficheiro distribuído, substitui `oficial.pdf` pelo `main.pdf` gerado.
+
+## Preparar a entrega
+
+Monta o arquivo `final_02_entrega.zip` com os dois ficheiros `.c`, o cabeçalho, o `makefile`, toda a pasta `Doxygen/html/` e o `Relatorio/oficial.pdf`. O arquivo deve conter os fontes, sem os ficheiros `.o` nem os executáveis. Se incluíres os fontes LaTeX, conserva a estrutura de pastas `C/` e `Relatorio/` para as listagens relativas continuarem a funcionar.

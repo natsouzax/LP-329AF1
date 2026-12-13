@@ -235,7 +235,7 @@ O processo de desenvolvimento compreendeu cinco etapas ordenadas:
 \section{Organização do Documento}
 Para além do presente capítulo introdutório, este relatório encontra-se organizado em cinco capítulos adicionais e dois anexos. No Capítulo~\ref{cap:estado_arte} apresenta-se o estado-da-arte relativo à linguagem C e a ferramentas de processamento em consola, bem como trabalhos relacionados; no Capítulo~\ref{cap:planeamento} detalha-se o planeamento do sistema, especificando os requisitos de \textit{software} e as tecnologias selecionadas.
 
-No Capítulo~\ref{cap:execucao} descreve-se a arquitetura modular, as dependências e os procedimentos de compilação e execução; no Capítulo~\ref{cap:testes} expõem-se a especificação, execução e análise crítica dos testes realizados. No Capítulo~\ref{cap:conclusao} sintetizam-se as conclusões principais e delineiam-se propostas de trabalho futuro. Por fim, o Anexo~\ref{anexo:versao_final} apresenta as listagens completas do código-fonte da versão final e o Anexo~\ref{anexo:prototipo} reúne o código histórico do protótipo em \texttt{originais/c}.
+No Capítulo~\ref{cap:execucao} descreve-se a arquitetura modular, as dependências e os procedimentos de compilação e execução; no Capítulo~\ref{cap:testes} expõem-se a especificação, execução e análise crítica dos testes realizados. No Capítulo~\ref{cap:conclusao} sintetizam-se as conclusões principais e delineiam-se propostas de trabalho futuro. Por fim, o Anexo~\ref{anexo:versao_final} apresenta as listagens completas do código-fonte da versão final e o Anexo~\ref{anexo:prototipo} reúne o código histórico do protótipo em \href{https://github.com/natsouzax/LP-329AF1/tree/main/originais/c}{\texttt{originais/c}}.
 
 % ==============================================================================
 % CAPÍTULO 2: ESTADO-DA-ARTE E TRABALHOS RELACIONADOS
@@ -518,7 +518,7 @@ Para a concretização do projeto selecionaram-se tecnologias padrão do ecossis
 \begin{itemize}
     \item \textbf{Linguagem C (ANSI C):} escolhida pela exigência curricular e pelo controlo direto sobre estruturas matriciais estáticas e passagem de \textit{arrays} entre funções \cite{kr1988};
     \item \textbf{Compilador GCC e \textit{Makefile}:} empregues para automatizar a compilação separada de ficheiros objeto (\texttt{.o}) e a ligação com a biblioteca matemática (\texttt{-lm}), conforme configurado no \texttt{makefile} do Anexo~\ref{anexo:final_makefile};
-    \item \textbf{Git e LaTeX:} utilizados para controlo de versões colaborativo e produção tipográfica do relatório técnico.
+    \item \textbf{Git, GitHub e LaTeX:} o Git foi utilizado para o controlo de versões do código, o GitHub para alojar o repositório e colaborar em equipa, e o \LaTeX{} para preparar o relatório técnico.
 \end{itemize}
 
 Nos ficheiros \texttt{main-team-9.c} e \texttt{functions-team-9.c} incluíram-se as bibliotecas padrão de C e o cabeçalho modular do projeto, conforme apresentado na Listagem~\ref{lst:includes}.
