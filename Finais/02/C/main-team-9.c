@@ -79,6 +79,7 @@ int main (int argc,char *argv[])
         do
         {
 
+            printf("Digita o número da funcionalidade que desejas utilizar: ");
            int  leitura = scanf("%i", &func);
 
         if (leitura != 1)
@@ -86,7 +87,6 @@ int main (int argc,char *argv[])
             printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
             return 1;
         }
-            printf("Digita o número da funcionalidade que desejas utilizar: ");
             
         }while (func != 10 && (func < 0 || func > 7));
 
@@ -143,12 +143,12 @@ int main (int argc,char *argv[])
         { 
             do
             {
+                printf("\nPressiona 0 para voltar ao menu: ");
                 int leitura = scanf("%i", &esperar);
                 if(leitura != 1){
                     printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
                     return 1;
                 }
-                printf("\nPressiona 0 para voltar ao menu: ");
                 
             }while(esperar != 0);
             
@@ -168,13 +168,13 @@ int main (int argc,char *argv[])
 
         do
         {
+            printf("Digita o número da funcionalidade que desejas utilizar: ");
             int leitura = scanf("%i", &func);
             
             if(leitura !=1){
                 printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
                 return 1;
             }
-            printf("Digita o número da funcionalidade que desejas utilizar: ");
             
             printf("\n");
         }while (func < 0 || func > 4);
@@ -228,12 +228,12 @@ int main (int argc,char *argv[])
         // Pausa antes de voltar a exibir o menu avançado
         do
         {
+            printf("\nPressiona 0 para voltar ao menu: \n");
             int leitura = scanf("%i", &esperar);
             if (leitura !=1){
                 printf("Entrada inválida. Executa o programa de novo e introduz apenas números inteiros.\n");
                 return 1;
             }
-            printf("\nPressiona 0 para voltar ao menu: \n");
             
         }while(esperar != 0);
     }
