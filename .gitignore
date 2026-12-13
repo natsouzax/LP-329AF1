@@ -1,0 +1,9 @@
+*.o
+*.obj
+*.exe
+/trabalho
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
