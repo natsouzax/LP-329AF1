@@ -1,23 +1,82 @@
-# Proposta 329AF1 · Grupo 9
+# Vetores e matrizes em C
 
-| Pasta | Conteúdo |
-| --- | --- |
-| [`C/`](C/) | Ficheiros do programa e `makefile`. |
-| [`Doxygen/`](Doxygen/) | Configuração e [documentação HTML](Doxygen/html/index.html) gerada a partir dos ficheiros de `C/`. |
-| [`Relatorio/`](Relatorio/) | Fonte LaTeX, imagens da capa e relatório. |
+**Grupo 9 · Proposta 329AF1 · Laboratórios de Programação · UBI**
 
-## Compilação
+O programa lê **12 inteiros entre 2 e 26**, valida a entrada e usa o vetor para calcular estatísticas, aplicar filtros e construir matrizes.
 
-Em `C/`, usa GNU Make e GCC.
+[Código C](C/) · [Documentação HTML](Doxygen/html/index.html) · [Relatório em PDF](Relatorio/oficial.pdf)
+
+## Compilar e executar
+
+Com **GNU Make** e **GCC** disponíveis, executa estes comandos a partir da pasta que contém este README.
 
 ```sh
+cd C
 make CC=gcc
 make run
-make clean
 ```
 
-Podes consultar a ajuda com `./trabalho --help` em Linux ou `./trabalho.exe --help` em PowerShell. Introduz os 12 inteiros entre 2 e 26 separados por espaços ou mudanças de linha.
+Introduz os inteiros separados por espaços ou mudanças de linha. Depois de uma operação, prime `0` para voltar ao menu ativo.
 
-## Documentação
+| Ação | Linux | Windows (PowerShell) |
+| --- | --- | --- |
+| Executar diretamente | `./trabalho` | `.\trabalho.exe` |
+| Consultar a ajuda | `./trabalho --help` | `.\trabalho.exe --help` |
+| Remover os ficheiros da compilação | `make clean` | `make clean` |
 
-Abre `Doxygen/html/index.html` no navegador. Se alterares o código, executa `doxygen Doxyfile` dentro de `Doxygen/` para atualizar o HTML. Para recompilar o relatório, executa `pdflatex oficial.tex` duas vezes dentro de `Relatorio/`. O anexo carrega os ficheiros diretamente de `C/`.
+## Como funcionam os menus
+
+```mermaid
+flowchart LR
+    Entrada["12 inteiros de 2 a 26"] --> Basico["Menu básico"]
+    Basico -->|"1 a 6"| Operacoes["Operações sobre o vetor"]
+    Basico -->|"7"| Ajuda["Ajuda"]
+    Basico -->|"10"| Avancado["Menu avançado"]
+    Avancado -->|"1 a 4"| Matrizes["Operações avançadas"]
+    Avancado -->|"0"| Basico
+    Basico -->|"0"| Fim["Sair"]
+```
+
+| Opção | Menu básico | Menu avançado |
+| --- | --- | --- |
+| `1` | Ordenar os simétricos por ordem crescente | Combinar a primeira metade do vetor inicial com a segunda metade de um novo vetor |
+| `2` | Somar os 12 elementos | Identificar os números primos do vetor inicial |
+| `3` | Calcular os seis cossenos da segunda metade, em radianos | Calcular o produto externo 12×12 com um novo vetor |
+| `4` | Mostrar a matriz 12×12 de permutações circulares | Mostrar a transposta do último produto calculado na opção `3` |
+| `5` | Mostrar o valor mais próximo de 25. Em empate, fica a primeira ocorrência. | |
+| `6` | Mostrar os múltiplos de três | |
+| `7` | Mostrar a ajuda | |
+
+### Exemplo rápido
+
+```text
+2 3 4 5 6 9 12 17 18 23 25 26
+```
+
+No menu básico, a opção `2` mostra a soma **150** e a opção `5` indica **25** como o valor mais próximo de 25.
+
+## Ficheiros do projeto
+
+| Ficheiro | Conteúdo |
+| --- | --- |
+| [`main-team-9.c`](C/main-team-9.c) | Validação da entrada e navegação entre menus |
+| [`functions-team-9.c`](C/functions-team-9.c) e [`functions-team-9.h`](C/functions-team-9.h) | Implementação e interface das operações |
+| [`makefile`](C/makefile) | Compilação em C17, ligação com `-lm` e alvos `run` e `clean` |
+| [`Doxygen/html/index.html`](Doxygen/html/index.html) | Documentação gerada a partir dos comentários do código. Abre o ficheiro num navegador. |
+| [`oficial.pdf`](Relatorio/oficial.pdf) e [`oficial.tex`](Relatorio/oficial.tex) | Relatório técnico e fonte LaTeX. O anexo inclui diretamente os ficheiros de `C/`. |
+
+## Regenerar a documentação e o relatório
+
+Com o Doxygen instalado, executa em `Doxygen/`.
+
+```sh
+doxygen Doxyfile
+```
+
+Com o Tectonic instalado, executa em `Relatorio/`.
+
+```sh
+tectonic oficial.tex
+```
+
+Com pdfLaTeX, executa `pdflatex oficial.tex` duas vezes em `Relatorio/` para atualizar o índice e as referências.
